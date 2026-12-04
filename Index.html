@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kuis Pintar Anak TK - Usia 4, 5, & 6 Tahun</title>
+<style>
+  :root {
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --dark: #2C3E50;
+    --light: #F7F9FC;
+    --success: #2ECC71;
+    --danger: #E74C3C;
+    --purple: #9B59B6;
+    --blue: #3498DB;
+    --orange: #F39C12;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 740px;
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .header {
+    background: white;
+    border-radius: 24px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    margin-bottom: 16px;
+    border: 4px solid var(--accent);
+    position: relative;
+  }
+
+  .header h1 {
+    font-size: 1.55rem;
+    color: var(--primary);
+    text-shadow: 1px 1px 0px #ffe66d;
+    margin-bottom: 4px;
+  }
+
+  .header p {
+    font-size: 0.92rem;
+    color: #555;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px dashed #eee;
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+
+  .badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .badge {
+    background: var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: var(--dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge-player {
+    background: #E0F7FA;
+    border: 2px solid var(--secondary);
+    padding: 5px 14px;
+    border-radius: 20px;
+    color: #00695C;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-small {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #369e97;
+    transition: transform 0.1s;
+    font-size: 0.85rem;
+  }
+
+  .btn-small:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #369e97;
+  }
+
+  /* Welcome / Name Screen */
+  .welcome-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 28px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+    border: 4px solid white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .welcome-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .name-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 8px;
+  }
+
+  .name-input {
+    flex: 1;
+    min-width: 210px;
+    padding: 13px 18px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 18px;
+    border: 3px solid var(--secondary);
+    outline: none;
+    color: var(--dark);
+    background: #fff;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .name-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.2);
+  }
+
+  .btn-start-name {
+    background: linear-gradient(135deg, #FF9F43, #FF6B6B);
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 18px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #c0392b;
+    transition: transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-start-name:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #c0392b;
+  }
+
+  .name-error {
+    color: var(--danger);
+    font-size: 0.9rem;
+    font-weight: bold;
+    min-height: 22px;
+    margin-bottom: 6px;
+  }
+
+  .hero-illustration {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    margin-top: 6px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.12));
+    animation: floatHero 3s ease-in-out infinite;
+  }
+
+  @keyframes floatHero {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* Age Group Selection Cards */
+  .age-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 6px;
+  }
+
+  .age-card {
+    background: white;
+    border-radius: 26px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    cursor: pointer;
+    border: 4px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .age-card:hover, .age-card:active {
+    transform: translateY(-4px);
+  }
+
+  .age-card.age-4 { border-color: #FF6B6B; }
+  .age-card.age-5 { border-color: #4ECDC4; }
+  .age-card.age-6 { border-color: #9B59B6; }
+
+  .age-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    flex-shrink: 0;
+  }
+
+  .age-4 .age-avatar { background: #FFE5E5; }
+  .age-5 .age-avatar { background: #E0F7FA; }
+  .age-6 .age-avatar { background: #F3E5F5; }
+
+  .age-info {
+    flex: 1;
+    text-align: left;
+  }
+
+  .age-title {
+    font-size: 1.25rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .age-4 .age-title { color: #E74C3C; }
+  .age-5 .age-title { color: #00897B; }
+  .age-6 .age-title { color: #8E44AD; }
+
+  .age-desc {
+    font-size: 0.88rem;
+    color: #555;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .age-progress-pill {
+    display: inline-block;
+    background: #FFF9DB;
+    border: 1px solid #FFE066;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    color: #d35400;
+  }
+
+  /* Module Grid */
+  .module-header-banner {
+    background: white;
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .module-card {
+    background: white;
+    border-radius: 22px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .module-card:hover, .module-card:active {
+    transform: translateY(-4px);
+    border-color: var(--secondary);
+  }
+
+  .module-icon {
+    font-size: 2.6rem;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .module-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .module-sub {
+    font-size: 0.78rem;
+    color: #777;
+  }
+
+  .module-stars {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    background: #f0f4f8;
+    padding: 3px 10px;
+    border-radius: 12px;
+    color: #e67e22;
+    font-weight: bold;
+  }
+
+  /* Quiz Screen */
+  .quiz-screen {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .teacher-box {
+    background: white;
+    border-radius: 24px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border: 3px solid var(--secondary);
+  }
+
+  .teacher-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #FFF3CD;
+    border: 3px solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.7rem;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .teacher-avatar.speaking {
+    animation: bounceTalk 0.45s infinite alternate;
+    border-color: var(--primary);
+    background: #FFE5E5;
+  }
+
+  @keyframes bounceTalk {
+    from { transform: scale(1) rotate(-3deg); }
+    to { transform: scale(1.08) rotate(3deg); }
+  }
+
+  .question-content {
+    flex: 1;
+  }
+
+  .q-number {
+    font-size: 0.82rem;
+    color: var(--secondary);
+    font-weight: bold;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .q-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--dark);
+    line-height: 1.35;
+  }
+
+  .q-visual {
+    font-size: 3.3rem;
+    text-align: center;
+    margin: 4px 0 0 0;
+    background: #f8fafc;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  /* Voice Status & Controls */
+  .voice-panel {
+    background: white;
+    border-radius: 22px;
+    padding: 14px 18px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border: 3px solid #e2e8f0;
+  }
+
+  .mic-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .btn-mic {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: none;
+    background: #95a5a6;
+    color: white;
+    font-size: 1.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+  }
+
+  .btn-mic.listening {
+    background: var(--primary);
+    animation: pulseMic 1.2s infinite;
+  }
+
+  @keyframes pulseMic {
+    0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); transform: scale(1); }
+    70% { box-shadow: 0 0 0 18px rgba(255, 107, 107, 0); transform: scale(1.06); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); transform: scale(1); }
+  }
+
+  .btn-repeat {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 18px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #2980b9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-repeat:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #2980b9;
+  }
+
+  .status-text {
+    font-size: 0.94rem;
+    font-weight: bold;
+    color: #555;
+    text-align: center;
+    min-height: 22px;
+  }
+
+  .heard-box {
+    background: #f1f5f9;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    color: #334155;
+    width: 100%;
+    text-align: center;
+    border: 1px dashed #cbd5e1;
+  }
+
+  /* Options Grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 520px) {
+    .options-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .option-btn {
+    background: white;
+    border: 4px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #cbd5e1;
+    transition: all 0.15s;
+    text-align: left;
+  }
+
+  .option-btn:hover {
+    border-color: var(--blue);
+    transform: translateY(-2px);
+  }
+
+  .option-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #cbd5e1;
+  }
+
+  .option-letter {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--dark);
+    font-weight: 900;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid #f1c40f;
+  }
+
+  .option-emoji {
+    font-size: 1.9rem;
+    flex-shrink: 0;
+  }
+
+  .option-label {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  .option-btn.reading {
+    border-color: var(--orange);
+    background: #FFFDF0;
+    transform: scale(1.02);
+  }
+
+  .option-btn.correct {
+    background: #D4EDDA;
+    border-color: var(--success);
+    box-shadow: 0 6px 0 #27ae60;
+    animation: popSuccess 0.4s;
+  }
+
+  .option-btn.wrong {
+    background: #F8D7DA;
+    border-color: var(--danger);
+    box-shadow: 0 6px 0 #c0392b;
+    animation: shakeWrong 0.4s;
+  }
+
+  @keyframes popSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shakeWrong {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  /* Result Screen */
+  .result-screen {
+    display: none;
+    background: white;
+    border-radius: 28px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 5px solid var(--accent);
+  }
+
+  .result-trophy {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    animation: bounceTalk 0.8s infinite alternate;
+  }
+
+  .result-title {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .result-score {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--success);
+    margin: 12px 0;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 22px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #c0392b;
+    margin: 6px;
+  }
+
+  .btn-primary:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #c0392b;
+  }
+
+  .notice-box {
+    background: #FFF9DB;
+    border: 2px solid #FFE066;
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    color: #664D03;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--success));
+    width: 0%;
+    transition: width 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>🎈 Kuis Pintar Anak TK 🎈</h1>
+    <p>Pilih kelompok usia anak, dengarkan Ibu Guru, lalu jawab lewat suara atau sentuhan!</p>
+    <div class="top-bar">
+      <div class="badge-group">
+        <div class="badge">⭐ Total Bintang: <span id="totalStars">0</span> / 90</div>
+        <div class="badge-player" id="playerBadge" style="display:none;">🧒 <span id="playerNameDisplay"></span></div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn-small" id="btnChangeName" style="display:none; background:#F39C12; box-shadow:0 4px 0 #d35400;" onclick="goNameScreen()">👤 Ganti Nama</button>
+        <button class="btn-small" id="btnBackAge" style="display:none; background:#FF6B6B; box-shadow:0 4px 0 #c0392b;" onclick="goAgeSelect()">🎂 Ganti Usia</button>
+        <button class="btn-small" id="btnBackModules" style="display:none;" onclick="goModuleList()">📚 Daftar Modul</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 0: HALAMAN DEPAN INPUT NAMA & ILUSTRASI -->
+  <div id="nameScreen" class="welcome-card">
+    <div class="welcome-title">Yuk, Masukkan Namamu Dulu! 👇</div>
+    <div class="name-input-row">
+      <input type="text" id="inputChildName" class="name-input" placeholder="Ketik namamu di sini..." maxlength="25" onkeypress="if(event.key==='Enter') submitChildName()">
+      <button class="btn-start-name" onclick="submitChildName()">🚀 Mulai!</button>
+    </div>
+    <div class="name-error" id="nameError"></div>
+    <img src="1001045796.png" alt="Anak TK Belajar Bersama" class="hero-illustration">
+  </div>
+
+  <!-- SCREEN 1: AGE GROUP SELECTION -->
+  <div id="ageScreen" style="display:none;">
+    <div class="notice-box" id="welcomeGreetingBox">
+      👋 <b>Halo!</b> Silakan pilih kelompok usia anak di bawah ini. Setiap usia memiliki <b>10 Modul Belajar</b> (total 300 soal interaktif dengan suara!).
+    </div>
+    <div class="age-grid">
+      <div class="age-card age-4" onclick="selectAgeGroup(4)">
+        <div class="age-avatar">🐣</div>
+        <div class="age-info">
+          <div class="age-title">Usia 4 Tahun (TK A / PAUD)</div>
+          <div class="age-desc">Pengenalan dasar hewan, buah, warna cerah, angka 1-5, anggota tubuh, dan kebiasaan baik.</div>
+          <div class="age-progress-pill" id="ageStars_4">⭐ 0 / 30 Bintang (10 Modul)</div>
+        </div>
+      </div>
+
+      <div class="age-card age-5" onclick="selectAgeGroup(5)">
+        <div class="age-avatar">🐰</div>
+        <div class="age-info">
+          <div class="age-title">Usia 5 Tahun (TK A - TK B)</div>
+          <div class="age-desc">Berhitung 1-10, huruf awal kata, bentuk geometri, panca indera, profesi, rambu, dan cuaca.</div>
+          <div class="age-progress-pill" id="ageStars_5">⭐ 0 / 30 Bintang (10 Modul)</div>
+        </div>
+      </div>
+
+      <div class="age-card age-6" onclick="selectAgeGroup(6)">
+        <div class="age-avatar">🦁</div>
+        <div class="age-info">
+          <div class="age-title">Usia 6 Tahun (TK B / Persiapan SD)</div>
+          <div class="age-desc">Penjumlahan & pengurangan, membaca suku kata, jam & hari, lawan kata, budaya Indonesia, sains, dan logika.</div>
+          <div class="age-progress-pill" id="ageStars_6">⭐ 0 / 30 Bintang (10 Modul)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: MODULE SELECTION FOR SELECTED AGE -->
+  <div id="moduleScreen" style="display:none;">
+    <div class="module-header-banner">
+      <div>
+        <div style="font-size:1.15rem; font-weight:900; color:var(--dark);" id="selectedAgeTitle">Usia 4 Tahun</div>
+        <div style="font-size:0.82rem; color:#666;" id="selectedAgeSub">Pilih salah satu dari 10 modul di bawah</div>
+      </div>
+      <div class="badge" id="selectedAgeStarsBadge">⭐ 0 / 30</div>
+    </div>
+    <div class="module-grid" id="moduleGrid"></div>
+  </div>
+
+  <!-- SCREEN 3: QUIZ SCREEN -->
+  <div id="quizScreen" class="quiz-screen">
+    <div class="teacher-box">
+      <div class="teacher-avatar" id="teacherAvatar">👩‍🏫</div>
+      <div class="question-content">
+        <div class="q-number">
+          <span id="moduleNameLabel">Usia 4 Thn • Modul 1</span>
+          <span id="qCounter">Soal 1 / 10</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="q-text" id="qText" style="margin-top:8px;">Memuat soal...</div>
+      </div>
+    </div>
+
+    <div class="q-visual" id="qVisual">🐶</div>
+
+    <!-- VOICE INTERACTION PANEL -->
+    <div class="voice-panel">
+      <div class="mic-row">
+        <button class="btn-repeat" onclick="speakQuestionAndOptions()" title="Ulangi Suara Soal">
+          🔊 Ulangi Soal
+        </button>
+        <button class="btn-mic" id="btnMic" onclick="toggleMic()" title="Klik untuk bicara">
+          🎤
+        </button>
+        <button class="btn-repeat" style="background:#9B59B6; box-shadow:0 4px 0 #71368A;" onclick="skipQuestion()" title="Lewati Soal">
+          ⏭️ Lewati
+        </button>
+      </div>
+      <div class="status-text" id="voiceStatus">⏳ Ibu Guru sedang membacakan soal...</div>
+      <div class="heard-box" id="heardBox">💬 Jawaban suara kamu: <i>(tunggu Ibu Guru selesai bicara...)</i></div>
+    </div>
+
+    <!-- OPTIONS -->
+    <div class="options-grid" id="optionsGrid"></div>
+  </div>
+
+  <!-- SCREEN 4: RESULT SCREEN -->
+  <div id="resultScreen" class="result-screen">
+    <div class="result-trophy" id="resultTrophy">🏆</div>
+    <h2 class="result-title" id="resultTitle">Hebat Sekali!</h2>
+    <p id="resultSub">Kamu telah menyelesaikan modul ini!</p>
+    <div class="result-score" id="resultScore">100 Poin</div>
+    <p style="margin-bottom:18px; font-size:1.2rem;" id="resultStarsText">⭐⭐⭐</p>
+    <button class="btn-primary" onclick="restartModule()">🔄 Main Lagi</button>
+    <button class="btn-primary" style="background:var(--secondary); box-shadow:0 5px 0 #369e97;" onclick="goModuleList()">📚 Modul Lainnya</button>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// DATA 3 KELOMPOK USIA x 10 MODUL x 10 SOAL
+// ==========================================
+const QUIZ_BANK = {"4": {"label": "Usia 4 Tahun (TK A / PAUD)", "badge": "🐣 Kelompok 4 Tahun", "color": "#FF6B6B", "desc": "Pengenalan dasar gambar, suara, warna, dan benda sekitar", "modules": [{"id": 1, "title": "Suara & Nama Hewan", "icon": "🐶", "desc": "Hewan lucu di sekitar kita", "questions": [{"q": "Hewan apa yang bunyinya meong meong?", "visual": "🐱", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Anjing", "emoji": "🐶"}, {"l": "C", "text": "Sapi", "emoji": "🐮"}, {"l": "D", "text": "Ayam", "emoji": "🐔"}], "ans": 0}, {"q": "Hewan apa yang bunyinya guk guk?", "visual": "🐶", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Anjing", "emoji": "🐶"}, {"l": "C", "text": "Bebek", "emoji": "🦆"}, {"l": "D", "text": "Kambing", "emoji": "🐐"}], "ans": 1}, {"q": "Hewan apa yang telinganya panjang dan suka wortel?", "visual": "🐰", "options": [{"l": "A", "text": "Ikan", "emoji": "🐟"}, {"l": "B", "text": "Burung", "emoji": "🐦"}, {"l": "C", "text": "Kelinci", "emoji": "🐰"}, {"l": "D", "text": "Sapi", "emoji": "🐮"}], "ans": 2}, {"q": "Hewan apa yang berenang di dalam air?", "visual": "🐟", "options": [{"l": "A", "text": "Ayam", "emoji": "🐔"}, {"l": "B", "text": "Kucing", "emoji": "🐱"}, {"l": "C", "text": "Gajah", "emoji": "🐘"}, {"l": "D", "text": "Ikan", "emoji": "🐟"}], "ans": 3}, {"q": "Hewan apa yang punya belalai sangat panjang?", "visual": "🐘", "options": [{"l": "A", "text": "Gajah", "emoji": "🐘"}, {"l": "B", "text": "Semut", "emoji": "🐜"}, {"l": "C", "text": "Katak", "emoji": "🐸"}, {"l": "D", "text": "Bebek", "emoji": "🦆"}], "ans": 0}, {"q": "Hewan apa yang suka makan pisang?", "visual": "🐒", "options": [{"l": "A", "text": "Sapi", "emoji": "🐮"}, {"l": "B", "text": "Monyet", "emoji": "🐒"}, {"l": "C", "text": "Ikan", "emoji": "🐟"}, {"l": "D", "text": "Kura-kura", "emoji": "🐢"}], "ans": 1}, {"q": "Hewan apa yang bunyinya wek wek wek?", "visual": "🦆", "options": [{"l": "A", "text": "Singa", "emoji": "🦁"}, {"l": "B", "text": "Ular", "emoji": "🐍"}, {"l": "C", "text": "Bebek", "emoji": "🦆"}, {"l": "D", "text": "Kuda", "emoji": "🐴"}], "ans": 2}, {"q": "Hewan apa yang bisa terbang tinggi di langit?", "visual": "🐦", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Kelinci", "emoji": "🐰"}, {"l": "C", "text": "Sapi", "emoji": "🐮"}, {"l": "D", "text": "Burung", "emoji": "🐦"}], "ans": 3}, {"q": "Hewan apa yang bunyinya moo dan menghasilkan susu?", "visual": "🐮", "options": [{"l": "A", "text": "Sapi", "emoji": "🐮"}, {"l": "B", "text": "Ayam", "emoji": "🐔"}, {"l": "C", "text": "Ikan", "emoji": "🐟"}, {"l": "D", "text": "Kupu-kupu", "emoji": "🦋"}], "ans": 0}, {"q": "Hewan apa yang sayapnya cantik berwarna-warni?", "visual": "🦋", "options": [{"l": "A", "text": "Buaya", "emoji": "🐊"}, {"l": "B", "text": "Kupu-kupu", "emoji": "🦋"}, {"l": "C", "text": "Gajah", "emoji": "🐘"}, {"l": "D", "text": "Kambing", "emoji": "🐐"}], "ans": 1}]}, {"id": 2, "title": "Buah-Buahan Segar", "icon": "🍌", "desc": "Mengenal nama & bentuk buah", "questions": [{"q": "Buah apa yang berwarna kuning dan panjang?", "visual": "🍌", "options": [{"l": "A", "text": "Pisang", "emoji": "🍌"}, {"l": "B", "text": "Semangka", "emoji": "🍉"}, {"l": "C", "text": "Anggur", "emoji": "🍇"}, {"l": "D", "text": "Stroberi", "emoji": "🍓"}], "ans": 0}, {"q": "Buah apa yang besar, hijau di luar, dan merah di dalam?", "visual": "🍉", "options": [{"l": "A", "text": "Jeruk", "emoji": "🍊"}, {"l": "B", "text": "Semangka", "emoji": "🍉"}, {"l": "C", "text": "Pisang", "emoji": "🍌"}, {"l": "D", "text": "Lemon", "emoji": "🍋"}], "ans": 1}, {"q": "Buah apa yang bulat dan berwarna oranye?", "visual": "🍊", "options": [{"l": "A", "text": "Anggur", "emoji": "🍇"}, {"l": "B", "text": "Kelapa", "emoji": "🥥"}, {"l": "C", "text": "Jeruk", "emoji": "🍊"}, {"l": "D", "text": "Pisang", "emoji": "🍌"}], "ans": 2}, {"q": "Buah apa yang berwarna merah dan manis?", "visual": "🍎", "options": [{"l": "A", "text": "Lemon", "emoji": "🍋"}, {"l": "B", "text": "Alpukat", "emoji": "🥑"}, {"l": "C", "text": "Kelapa", "emoji": "🥥"}, {"l": "D", "text": "Apel", "emoji": "🍎"}], "ans": 3}, {"q": "Buah apa yang kecil-kecil berwarna ungu?", "visual": "🍇", "options": [{"l": "A", "text": "Anggur", "emoji": "🍇"}, {"l": "B", "text": "Semangka", "emoji": "🍉"}, {"l": "C", "text": "Nanas", "emoji": "🍍"}, {"l": "D", "text": "Mangga", "emoji": "🥭"}], "ans": 0}, {"q": "Buah apa yang berwarna merah dan berbintik kecil?", "visual": "🍓", "options": [{"l": "A", "text": "Pisang", "emoji": "🍌"}, {"l": "B", "text": "Stroberi", "emoji": "🍓"}, {"l": "C", "text": "Kelapa", "emoji": "🥥"}, {"l": "D", "text": "Pir", "emoji": "🍐"}], "ans": 1}, {"q": "Buah apa yang kulitnya kuning dan rasanya asam segar?", "visual": "🍋", "options": [{"l": "A", "text": "Apel", "emoji": "🍎"}, {"l": "B", "text": "Anggur", "emoji": "🍇"}, {"l": "C", "text": "Lemon", "emoji": "🍋"}, {"l": "D", "text": "Semangka", "emoji": "🍉"}], "ans": 2}, {"q": "Buah apa yang ada mahkota daun di atasnya?", "visual": "🍍", "options": [{"l": "A", "text": "Jeruk", "emoji": "🍊"}, {"l": "B", "text": "Pisang", "emoji": "🍌"}, {"l": "C", "text": "Stroberi", "emoji": "🍓"}, {"l": "D", "text": "Nanas", "emoji": "🍍"}], "ans": 3}, {"q": "Buah apa yang dagingnya putih dan airnya segar diminum?", "visual": "🥥", "options": [{"l": "A", "text": "Kelapa", "emoji": "🥥"}, {"l": "B", "text": "Cabai", "emoji": "🌶️"}, {"l": "C", "text": "Wortel", "emoji": "🥕"}, {"l": "D", "text": "Jagung", "emoji": "🌽"}], "ans": 0}, {"q": "Buah kecil berwarna merah yang sering ada di atas kue ulang tahun?", "visual": "🍒", "options": [{"l": "A", "text": "Durian", "emoji": "🦔"}, {"l": "B", "text": "Ceri", "emoji": "🍒"}, {"l": "C", "text": "Labu", "emoji": "🎃"}, {"l": "D", "text": "Kentang", "emoji": "🥔"}], "ans": 1}]}, {"id": 3, "title": "Warna-Warni Ceria", "icon": "🌈", "desc": "Mengenal warna dasar", "questions": [{"q": "Apa warna buah apel dan stroberi?", "visual": "🍎🍓", "options": [{"l": "A", "text": "Merah", "emoji": "🔴"}, {"l": "B", "text": "Biru", "emoji": "🔵"}, {"l": "C", "text": "Hitam", "emoji": "⚫"}, {"l": "D", "text": "Putih", "emoji": "⚪"}], "ans": 0}, {"q": "Apa warna buah pisang dan matahari?", "visual": "🍌☀️", "options": [{"l": "A", "text": "Hijau", "emoji": "🟢"}, {"l": "B", "text": "Kuning", "emoji": "🟡"}, {"l": "C", "text": "Ungu", "emoji": "🟣"}, {"l": "D", "text": "Hitam", "emoji": "⚫"}], "ans": 1}, {"q": "Apa warna langit di siang hari yang cerah?", "visual": "🌤️", "options": [{"l": "A", "text": "Merah", "emoji": "🔴"}, {"l": "B", "text": "Kuning", "emoji": "🟡"}, {"l": "C", "text": "Biru", "emoji": "🔵"}, {"l": "D", "text": "Cokelat", "emoji": "🟤"}], "ans": 2}, {"q": "Apa warna daun pohon dan rumput?", "visual": "🌿", "options": [{"l": "A", "text": "Hitam", "emoji": "⚫"}, {"l": "B", "text": "Putih", "emoji": "⚪"}, {"l": "C", "text": "Merah", "emoji": "🔴"}, {"l": "D", "text": "Hijau", "emoji": "🟢"}], "ans": 3}, {"q": "Apa warna susu sapi dan kapas?", "visual": "🥛", "options": [{"l": "A", "text": "Putih", "emoji": "⚪"}, {"l": "B", "text": "Hitam", "emoji": "⚫"}, {"l": "C", "text": "Biru", "emoji": "🔵"}, {"l": "D", "text": "Hijau", "emoji": "🟢"}], "ans": 0}, {"q": "Apa warna rambut kita dan langit malam?", "visual": "🌙", "options": [{"l": "A", "text": "Kuning", "emoji": "🟡"}, {"l": "B", "text": "Hitam", "emoji": "⚫"}, {"l": "C", "text": "Putih", "emoji": "⚪"}, {"l": "D", "text": "Merah", "emoji": "🔴"}], "ans": 1}, {"q": "Apa warna buah jeruk dan wortel?", "visual": "🍊🥕", "options": [{"l": "A", "text": "Biru", "emoji": "🔵"}, {"l": "B", "text": "Hitam", "emoji": "⚫"}, {"l": "C", "text": "Oranye", "emoji": "🟠"}, {"l": "D", "text": "Putih", "emoji": "⚪"}], "ans": 2}, {"q": "Apa warna buah anggur?", "visual": "🍇", "options": [{"l": "A", "text": "Kuning", "emoji": "🟡"}, {"l": "B", "text": "Hijau", "emoji": "🟢"}, {"l": "C", "text": "Putih", "emoji": "⚪"}, {"l": "D", "text": "Ungu", "emoji": "🟣"}], "ans": 3}, {"q": "Apa warna batang kayu dan cokelat manis?", "visual": "🍫", "options": [{"l": "A", "text": "Cokelat", "emoji": "🟤"}, {"l": "B", "text": "Biru", "emoji": "🔵"}, {"l": "C", "text": "Kuning", "emoji": "🟡"}, {"l": "D", "text": "Putih", "emoji": "⚪"}], "ans": 0}, {"q": "Apa warna pita cantik yang berwarna merah muda?", "visual": "🎀", "options": [{"l": "A", "text": "Hitam", "emoji": "⚫"}, {"l": "B", "text": "Merah Muda", "emoji": "🩷"}, {"l": "C", "text": "Hijau", "emoji": "🟢"}, {"l": "D", "text": "Biru", "emoji": "🔵"}], "ans": 1}]}, {"id": 4, "title": "Berhitung 1 - 5", "icon": "🖐️", "desc": "Menghitung benda sederhana", "questions": [{"q": "Ada berapa gambar matahari di bawah ini?", "visual": "☀️", "options": [{"l": "A", "text": "Satu", "emoji": "1️⃣"}, {"l": "B", "text": "Dua", "emoji": "2️⃣"}, {"l": "C", "text": "Tiga", "emoji": "3️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 0}, {"q": "Ada berapa gambar apel di bawah ini?", "visual": "🍎🍎", "options": [{"l": "A", "text": "Satu", "emoji": "1️⃣"}, {"l": "B", "text": "Dua", "emoji": "2️⃣"}, {"l": "C", "text": "Empat", "emoji": "4️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 1}, {"q": "Ada berapa gambar bintang di bawah ini?", "visual": "⭐⭐⭐", "options": [{"l": "A", "text": "Satu", "emoji": "1️⃣"}, {"l": "B", "text": "Dua", "emoji": "2️⃣"}, {"l": "C", "text": "Tiga", "emoji": "3️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 2}, {"q": "Ada berapa gambar bola di bawah ini?", "visual": "⚽⚽⚽⚽", "options": [{"l": "A", "text": "Dua", "emoji": "2️⃣"}, {"l": "B", "text": "Tiga", "emoji": "3️⃣"}, {"l": "C", "text": "Satu", "emoji": "1️⃣"}, {"l": "D", "text": "Empat", "emoji": "4️⃣"}], "ans": 3}, {"q": "Ada berapa gambar hati di bawah ini?", "visual": "❤️❤️❤️❤️❤️", "options": [{"l": "A", "text": "Lima", "emoji": "5️⃣"}, {"l": "B", "text": "Dua", "emoji": "2️⃣"}, {"l": "C", "text": "Satu", "emoji": "1️⃣"}, {"l": "D", "text": "Tiga", "emoji": "3️⃣"}], "ans": 0}, {"q": "Ada berapa hidung di wajah kita?", "visual": "👃", "options": [{"l": "A", "text": "Dua", "emoji": "2️⃣"}, {"l": "B", "text": "Satu", "emoji": "1️⃣"}, {"l": "C", "text": "Tiga", "emoji": "3️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 1}, {"q": "Ada berapa mata di wajah kita?", "visual": "👀", "options": [{"l": "A", "text": "Satu", "emoji": "1️⃣"}, {"l": "B", "text": "Empat", "emoji": "4️⃣"}, {"l": "C", "text": "Dua", "emoji": "2️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 2}, {"q": "Ada berapa telinga kita?", "visual": "👂👂", "options": [{"l": "A", "text": "Satu", "emoji": "1️⃣"}, {"l": "B", "text": "Tiga", "emoji": "3️⃣"}, {"l": "C", "text": "Lima", "emoji": "5️⃣"}, {"l": "D", "text": "Dua", "emoji": "2️⃣"}], "ans": 3}, {"q": "Ada berapa jari di satu tangan kita?", "visual": "✋", "options": [{"l": "A", "text": "Lima", "emoji": "5️⃣"}, {"l": "B", "text": "Dua", "emoji": "2️⃣"}, {"l": "C", "text": "Satu", "emoji": "1️⃣"}, {"l": "D", "text": "Tiga", "emoji": "3️⃣"}], "ans": 0}, {"q": "Ada berapa roda sepeda motor?", "visual": "🏍️", "options": [{"l": "A", "text": "Satu", "emoji": "1️⃣"}, {"l": "B", "text": "Dua", "emoji": "2️⃣"}, {"l": "C", "text": "Empat", "emoji": "4️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 1}]}, {"id": 5, "title": "Anggota Tubuhku", "icon": "👶", "desc": "Mengenal bagian tubuh", "questions": [{"q": "Mana bagian tubuh yang dipakai untuk melihat?", "visual": "👁️", "options": [{"l": "A", "text": "Mata", "emoji": "👁️"}, {"l": "B", "text": "Kaki", "emoji": "🦶"}, {"l": "C", "text": "Tangan", "emoji": "✋"}, {"l": "D", "text": "Telinga", "emoji": "👂"}], "ans": 0}, {"q": "Mana bagian tubuh yang dipakai untuk mendengar?", "visual": "👂", "options": [{"l": "A", "text": "Hidung", "emoji": "👃"}, {"l": "B", "text": "Telinga", "emoji": "👂"}, {"l": "C", "text": "Kaki", "emoji": "🦶"}, {"l": "D", "text": "Rambut", "emoji": "💇"}], "ans": 1}, {"q": "Mana bagian tubuh yang dipakai untuk mencium bau?", "visual": "👃", "options": [{"l": "A", "text": "Mata", "emoji": "👁️"}, {"l": "B", "text": "Tangan", "emoji": "✋"}, {"l": "C", "text": "Hidung", "emoji": "👃"}, {"l": "D", "text": "Kaki", "emoji": "🦶"}], "ans": 2}, {"q": "Mana bagian tubuh yang dipakai untuk berjalan?", "visual": "🦶", "options": [{"l": "A", "text": "Telinga", "emoji": "👂"}, {"l": "B", "text": "Hidung", "emoji": "👃"}, {"l": "C", "text": "Mata", "emoji": "👁️"}, {"l": "D", "text": "Kaki", "emoji": "🦶"}], "ans": 3}, {"q": "Mana bagian tubuh yang dipakai untuk memegang mainan?", "visual": "✋", "options": [{"l": "A", "text": "Tangan", "emoji": "✋"}, {"l": "B", "text": "Kaki", "emoji": "🦶"}, {"l": "C", "text": "Telinga", "emoji": "👂"}, {"l": "D", "text": "Hidung", "emoji": "👃"}], "ans": 0}, {"q": "Mana bagian tubuh yang dipakai untuk makan dan berbicara?", "visual": "👄", "options": [{"l": "A", "text": "Mata", "emoji": "👁️"}, {"l": "B", "text": "Mulut", "emoji": "👄"}, {"l": "C", "text": "Telinga", "emoji": "👂"}, {"l": "D", "text": "Kaki", "emoji": "🦶"}], "ans": 1}, {"q": "Apa yang tumbuh di atas kepala kita?", "visual": "💇", "options": [{"l": "A", "text": "Gigi", "emoji": "🦷"}, {"l": "B", "text": "Kaki", "emoji": "🦶"}, {"l": "C", "text": "Rambut", "emoji": "💇"}, {"l": "D", "text": "Tangan", "emoji": "✋"}], "ans": 2}, {"q": "Apa yang berwarna putih di dalam mulut untuk mengunyah?", "visual": "🦷", "options": [{"l": "A", "text": "Telinga", "emoji": "👂"}, {"l": "B", "text": "Mata", "emoji": "👁️"}, {"l": "C", "text": "Hidung", "emoji": "👃"}, {"l": "D", "text": "Gigi", "emoji": "🦷"}], "ans": 3}, {"q": "Bagian tubuh mana yang memakai sepatu?", "visual": "👟", "options": [{"l": "A", "text": "Kaki", "emoji": "🦶"}, {"l": "B", "text": "Tangan", "emoji": "✋"}, {"l": "C", "text": "Kepala", "emoji": "👶"}, {"l": "D", "text": "Telinga", "emoji": "👂"}], "ans": 0}, {"q": "Bagian tubuh mana yang memakai topi?", "visual": "🧢", "options": [{"l": "A", "text": "Kaki", "emoji": "🦶"}, {"l": "B", "text": "Kepala", "emoji": "👶"}, {"l": "C", "text": "Tangan", "emoji": "✋"}, {"l": "D", "text": "Hidung", "emoji": "👃"}], "ans": 1}]}, {"id": 6, "title": "Benda di Rumah", "icon": "🏠", "desc": "Benda yang ada di rumah", "questions": [{"q": "Benda apa yang dipakai untuk tidur malam?", "visual": "🛏️", "options": [{"l": "A", "text": "Kasur", "emoji": "🛏️"}, {"l": "B", "text": "Kompor", "emoji": "🔥"}, {"l": "C", "text": "Sepeda", "emoji": "🚲"}, {"l": "D", "text": "Payung", "emoji": "☂️"}], "ans": 0}, {"q": "Benda apa yang dipakai untuk minum air?", "visual": "🥤", "options": [{"l": "A", "text": "Piring", "emoji": "🍽️"}, {"l": "B", "text": "Gelas", "emoji": "🥤"}, {"l": "C", "text": "Bantal", "emoji": "🛌"}, {"l": "D", "text": "Sapu", "emoji": "🧹"}], "ans": 1}, {"q": "Benda apa yang dipakai untuk menyapu lantai?", "visual": "🧹", "options": [{"l": "A", "text": "Sendok", "emoji": "🥄"}, {"l": "B", "text": "Sisir", "emoji": "🪮"}, {"l": "C", "text": "Sapu", "emoji": "🧹"}, {"l": "D", "text": "Gelas", "emoji": "🥤"}], "ans": 2}, {"q": "Benda apa yang dipakai untuk duduk?", "visual": "🪑", "options": [{"l": "A", "text": "Lampu", "emoji": "💡"}, {"l": "B", "text": "Bantal", "emoji": "🛌"}, {"l": "C", "text": "Piring", "emoji": "🍽️"}, {"l": "D", "text": "Kursi", "emoji": "🪑"}], "ans": 3}, {"q": "Benda apa yang menyala terang saat gelap?", "visual": "💡", "options": [{"l": "A", "text": "Lampu", "emoji": "💡"}, {"l": "B", "text": "Sapu", "emoji": "🧹"}, {"l": "C", "text": "Gelas", "emoji": "🥤"}, {"l": "D", "text": "Sepatu", "emoji": "👟"}], "ans": 0}, {"q": "Benda apa yang dipakai untuk makan nasi?", "visual": "🥄", "options": [{"l": "A", "text": "Sisir", "emoji": "🪮"}, {"l": "B", "text": "Sendok", "emoji": "🥄"}, {"l": "C", "text": "Payung", "emoji": "☂️"}, {"l": "D", "text": "Bantal", "emoji": "🛌"}], "ans": 1}, {"q": "Benda apa yang dipakai untuk merapikan rambut?", "visual": "🪮", "options": [{"l": "A", "text": "Piring", "emoji": "🍽️"}, {"l": "B", "text": "Sapu", "emoji": "🧹"}, {"l": "C", "text": "Sisir", "emoji": "🪮"}, {"l": "D", "text": "Kursi", "emoji": "🪑"}], "ans": 2}, {"q": "Benda apa yang dibuka saat masuk ke dalam rumah?", "visual": "🚪", "options": [{"l": "A", "text": "Gelas", "emoji": "🥤"}, {"l": "B", "text": "Lampu", "emoji": "💡"}, {"l": "C", "text": "Sendok", "emoji": "🥄"}, {"l": "D", "text": "Pintu", "emoji": "🚪"}], "ans": 3}, {"q": "Benda apa yang dipakai saat mandi agar badan wangi?", "visual": "🧼", "options": [{"l": "A", "text": "Sabun", "emoji": "🧼"}, {"l": "B", "text": "Sendok", "emoji": "🥄"}, {"l": "C", "text": "Buku", "emoji": "📕"}, {"l": "D", "text": "Topi", "emoji": "🧢"}], "ans": 0}, {"q": "Benda empuk yang ditaruh di bawah kepala saat tidur?", "visual": "🛌", "options": [{"l": "A", "text": "Piring", "emoji": "🍽️"}, {"l": "B", "text": "Bantal", "emoji": "🛌"}, {"l": "C", "text": "Sapu", "emoji": "🧹"}, {"l": "D", "text": "Gelas", "emoji": "🥤"}], "ans": 1}]}, {"id": 7, "title": "Bentuk Sederhana", "icon": "⭕", "desc": "Bulat, kotak, dan segitiga", "questions": [{"q": "Bola sepak berbentuk apa?", "visual": "⚽", "options": [{"l": "A", "text": "Bulat", "emoji": "⭕"}, {"l": "B", "text": "Kotak", "emoji": "🟦"}, {"l": "C", "text": "Segitiga", "emoji": "🔺"}, {"l": "D", "text": "Bintang", "emoji": "⭐"}], "ans": 0}, {"q": "Potongan pizza berbentuk apa?", "visual": "🍕", "options": [{"l": "A", "text": "Bulat", "emoji": "⭕"}, {"l": "B", "text": "Segitiga", "emoji": "🔺"}, {"l": "C", "text": "Kotak", "emoji": "🟦"}, {"l": "D", "text": "Hati", "emoji": "❤️"}], "ans": 1}, {"q": "Kue donat berbentuk apa?", "visual": "🍩", "options": [{"l": "A", "text": "Segitiga", "emoji": "🔺"}, {"l": "B", "text": "Kotak", "emoji": "🟦"}, {"l": "C", "text": "Bulat", "emoji": "⭕"}, {"l": "D", "text": "Bintang", "emoji": "⭐"}], "ans": 2}, {"q": "Kotak kado ulang tahun berbentuk apa?", "visual": "🎁", "options": [{"l": "A", "text": "Bulat", "emoji": "⭕"}, {"l": "B", "text": "Segitiga", "emoji": "🔺"}, {"l": "C", "text": "Bintang", "emoji": "⭐"}, {"l": "D", "text": "Kotak", "emoji": "🟦"}], "ans": 3}, {"q": "Benda di langit malam yang berkelip berbentuk apa?", "visual": "⭐", "options": [{"l": "A", "text": "Bintang", "emoji": "⭐"}, {"l": "B", "text": "Kotak", "emoji": "🟦"}, {"l": "C", "text": "Segitiga", "emoji": "🔺"}, {"l": "D", "text": "Bulat", "emoji": "⭕"}], "ans": 0}, {"q": "Roda mobil berbentuk apa?", "visual": "🛞", "options": [{"l": "A", "text": "Segitiga", "emoji": "🔺"}, {"l": "B", "text": "Bulat", "emoji": "⭕"}, {"l": "C", "text": "Kotak", "emoji": "🟦"}, {"l": "D", "text": "Bintang", "emoji": "⭐"}], "ans": 1}, {"q": "Atap rumah berbentuk apa?", "visual": "🏠", "options": [{"l": "A", "text": "Bulat", "emoji": "⭕"}, {"l": "B", "text": "Kotak", "emoji": "🟦"}, {"l": "C", "text": "Segitiga", "emoji": "🔺"}, {"l": "D", "text": "Bintang", "emoji": "⭐"}], "ans": 2}, {"q": "Gambar kasih sayang berbentuk apa?", "visual": "❤️", "options": [{"l": "A", "text": "Kotak", "emoji": "🟦"}, {"l": "B", "text": "Segitiga", "emoji": "🔺"}, {"l": "C", "text": "Bulat", "emoji": "⭕"}, {"l": "D", "text": "Hati", "emoji": "❤️"}], "ans": 3}, {"q": "Matahari dan bulan purnama berbentuk apa?", "visual": "🌕", "options": [{"l": "A", "text": "Bulat", "emoji": "⭕"}, {"l": "B", "text": "Kotak", "emoji": "🟦"}, {"l": "C", "text": "Segitiga", "emoji": "🔺"}, {"l": "D", "text": "Bintang", "emoji": "⭐"}], "ans": 0}, {"q": "Dadu permainan berbentuk apa?", "visual": "🎲", "options": [{"l": "A", "text": "Bulat", "emoji": "⭕"}, {"l": "B", "text": "Kotak", "emoji": "🟦"}, {"l": "C", "text": "Segitiga", "emoji": "🔺"}, {"l": "D", "text": "Hati", "emoji": "❤️"}], "ans": 1}]}, {"id": 8, "title": "Kendaraan Lucu", "icon": "🚗", "desc": "Mobil, pesawat, kapal", "questions": [{"q": "Kendaraan apa yang terbang di atas awan?", "visual": "✈️", "options": [{"l": "A", "text": "Pesawat", "emoji": "✈️"}, {"l": "B", "text": "Mobil", "emoji": "🚗"}, {"l": "C", "text": "Kapal", "emoji": "🚢"}, {"l": "D", "text": "Sepeda", "emoji": "🚲"}], "ans": 0}, {"q": "Kendaraan apa yang berjalan di atas air laut?", "visual": "🚢", "options": [{"l": "A", "text": "Motor", "emoji": "🏍️"}, {"l": "B", "text": "Kapal", "emoji": "🚢"}, {"l": "C", "text": "Kereta", "emoji": "🚆"}, {"l": "D", "text": "Bus", "emoji": "🚌"}], "ans": 1}, {"q": "Kendaraan apa yang punya empat roda di jalan raya?", "visual": "🚗", "options": [{"l": "A", "text": "Pesawat", "emoji": "✈️"}, {"l": "B", "text": "Perahu", "emoji": "⛵"}, {"l": "C", "text": "Mobil", "emoji": "🚗"}, {"l": "D", "text": "Helikopter", "emoji": "🚁"}], "ans": 2}, {"q": "Kendaraan apa yang dikayuh dengan kaki?", "visual": "🚲", "options": [{"l": "A", "text": "Truk", "emoji": "🚚"}, {"l": "B", "text": "Pesawat", "emoji": "✈️"}, {"l": "C", "text": "Kapal", "emoji": "🚢"}, {"l": "D", "text": "Sepeda", "emoji": "🚲"}], "ans": 3}, {"q": "Kendaraan panjang yang berjalan di atas rel?", "visual": "🚆", "options": [{"l": "A", "text": "Kereta Api", "emoji": "🚆"}, {"l": "B", "text": "Mobil", "emoji": "🚗"}, {"l": "C", "text": "Sepeda", "emoji": "🚲"}, {"l": "D", "text": "Perahu", "emoji": "⛵"}], "ans": 0}, {"q": "Kendaraan besar yang membawa banyak penumpang?", "visual": "🚌", "options": [{"l": "A", "text": "Sepeda", "emoji": "🚲"}, {"l": "B", "text": "Bus", "emoji": "🚌"}, {"l": "C", "text": "Motor", "emoji": "🏍️"}, {"l": "D", "text": "Perahu", "emoji": "⛵"}], "ans": 1}, {"q": "Kendaraan yang membunyikan sirine nguing nguing ke rumah sakit?", "visual": "🚑", "options": [{"l": "A", "text": "Truk", "emoji": "🚚"}, {"l": "B", "text": "Sepeda", "emoji": "🚲"}, {"l": "C", "text": "Ambulans", "emoji": "🚑"}, {"l": "D", "text": "Bus", "emoji": "🚌"}], "ans": 2}, {"q": "Kendaraan udara yang punya baling-baling di atas?", "visual": "🚁", "options": [{"l": "A", "text": "Mobil", "emoji": "🚗"}, {"l": "B", "text": "Kapal", "emoji": "🚢"}, {"l": "C", "text": "Kereta", "emoji": "🚆"}, {"l": "D", "text": "Helikopter", "emoji": "🚁"}], "ans": 3}, {"q": "Kendaraan astronot untuk terbang ke bulan?", "visual": "🚀", "options": [{"l": "A", "text": "Roket", "emoji": "🚀"}, {"l": "B", "text": "Becak", "emoji": "🛺"}, {"l": "C", "text": "Mobil", "emoji": "🚗"}, {"l": "D", "text": "Sepeda", "emoji": "🚲"}], "ans": 0}, {"q": "Kendaraan roda dua yang memakai mesin?", "visual": "🏍️", "options": [{"l": "A", "text": "Pesawat", "emoji": "✈️"}, {"l": "B", "text": "Sepeda Motor", "emoji": "🏍️"}, {"l": "C", "text": "Kapal", "emoji": "🚢"}, {"l": "D", "text": "Bus", "emoji": "🚌"}], "ans": 1}]}, {"id": 9, "title": "Besar & Kecil", "icon": "🐘", "desc": "Membandingkan ukuran", "questions": [{"q": "Mana hewan yang badannya paling besar?", "visual": "🐘🐜", "options": [{"l": "A", "text": "Gajah", "emoji": "🐘"}, {"l": "B", "text": "Semut", "emoji": "🐜"}, {"l": "C", "text": "Kucing", "emoji": "🐱"}, {"l": "D", "text": "Tikus", "emoji": "🐭"}], "ans": 0}, {"q": "Mana hewan yang badannya paling kecil?", "visual": "🐜🦒", "options": [{"l": "A", "text": "Jerapah", "emoji": "🦒"}, {"l": "B", "text": "Semut", "emoji": "🐜"}, {"l": "C", "text": "Sapi", "emoji": "🐮"}, {"l": "D", "text": "Kuda", "emoji": "🐴"}], "ans": 1}, {"q": "Mana buah yang ukurannya paling besar?", "visual": "🍉🍒", "options": [{"l": "A", "text": "Ceri", "emoji": "🍒"}, {"l": "B", "text": "Anggur", "emoji": "🍇"}, {"l": "C", "text": "Semangka", "emoji": "🍉"}, {"l": "D", "text": "Stroberi", "emoji": "🍓"}], "ans": 2}, {"q": "Mana kendaraan yang ukurannya paling besar?", "visual": "🚌🚲", "options": [{"l": "A", "text": "Sepeda", "emoji": "🚲"}, {"l": "B", "text": "Motor", "emoji": "🏍️"}, {"l": "C", "text": "Mobil Kecil", "emoji": "🚗"}, {"l": "D", "text": "Bus Besar", "emoji": "🚌"}], "ans": 3}, {"q": "Mana yang lebih tinggi, pohon kelapa atau bunga rumput?", "visual": "🌴🌼", "options": [{"l": "A", "text": "Pohon Kelapa", "emoji": "🌴"}, {"l": "B", "text": "Bunga Rumput", "emoji": "🌼"}, {"l": "C", "text": "Sama Kecil", "emoji": "🌱"}, {"l": "D", "text": "Batu Kecil", "emoji": "🪨"}], "ans": 0}, {"q": "Mana hewan yang lehernya paling panjang?", "visual": "🦒🐸", "options": [{"l": "A", "text": "Katak", "emoji": "🐸"}, {"l": "B", "text": "Jerapah", "emoji": "🦒"}, {"l": "C", "text": "Kelinci", "emoji": "🐰"}, {"l": "D", "text": "Ikan", "emoji": "🐟"}], "ans": 1}, {"q": "Mana benda yang lebih kecil, bola basket atau kelereng?", "visual": "🏀🔮", "options": [{"l": "A", "text": "Bola Basket", "emoji": "🏀"}, {"l": "B", "text": "Ban Mobil", "emoji": "🛞"}, {"l": "C", "text": "Kelereng", "emoji": "🔮"}, {"l": "D", "text": "Semangka", "emoji": "🍉"}], "ans": 2}, {"q": "Mana yang lebih besar di laut, ikan paus atau ikan teri?", "visual": "🐋🐟", "options": [{"l": "A", "text": "Ikan Teri", "emoji": "🐟"}, {"l": "B", "text": "Udang Kecil", "emoji": "🦐"}, {"l": "C", "text": "Kepiting", "emoji": "🦀"}, {"l": "D", "text": "Ikan Paus", "emoji": "🐋"}], "ans": 3}, {"q": "Mana yang ukurannya lebih pendek, pensil atau penggaris panjang?", "visual": "✏️📏", "options": [{"l": "A", "text": "Pensil", "emoji": "✏️"}, {"l": "B", "text": "Penggaris Panjang", "emoji": "📏"}, {"l": "C", "text": "Tiang Bendera", "emoji": "🚩"}, {"l": "D", "text": "Pohon", "emoji": "🌳"}], "ans": 0}, {"q": "Mana hewan yang telinganya panjang?", "visual": "🐰🐱", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Kelinci", "emoji": "🐰"}, {"l": "C", "text": "Ikan", "emoji": "🐟"}, {"l": "D", "text": "Burung", "emoji": "🐦"}], "ans": 1}]}, {"id": 10, "title": "Kebiasaan Baik", "icon": "🧼", "desc": "Anak sehat & rajin", "questions": [{"q": "Sebelum makan kita harus mencuci apa?", "visual": "🧼", "options": [{"l": "A", "text": "Tangan", "emoji": "🙌"}, {"l": "B", "text": "Sepatu", "emoji": "👟"}, {"l": "C", "text": "Tas", "emoji": "🎒"}, {"l": "D", "text": "Topi", "emoji": "🧢"}], "ans": 0}, {"q": "Supaya gigi bersih dan tidak sakit, kita harus rajin apa?", "visual": "🪥", "options": [{"l": "A", "text": "Makan permen", "emoji": "🍬"}, {"l": "B", "text": "Gosok gigi", "emoji": "🪥"}, {"l": "C", "text": "Tidur terus", "emoji": "😴"}, {"l": "D", "text": "Main air", "emoji": "💦"}], "ans": 1}, {"q": "Di mana kita harus membuang sampah?", "visual": "🗑️", "options": [{"l": "A", "text": "Di lantai", "emoji": "🏠"}, {"l": "B", "text": "Di sungai", "emoji": "🏞️"}, {"l": "C", "text": "Tempat sampah", "emoji": "🗑️"}, {"l": "D", "text": "Di jalan", "emoji": "🛣️"}], "ans": 2}, {"q": "Saat hujan turun agar tidak basah kita memakai apa?", "visual": "☂️", "options": [{"l": "A", "text": "Kacamata", "emoji": "🕶️"}, {"l": "B", "text": "Topi", "emoji": "🧢"}, {"l": "C", "text": "Sandal", "emoji": "🩴"}, {"l": "D", "text": "Payung", "emoji": "☂️"}], "ans": 3}, {"q": "Saat malam hari sudah mengantuk, kita harus apa?", "visual": "😴", "options": [{"l": "A", "text": "Tidur", "emoji": "😴"}, {"l": "B", "text": "Lari-lari", "emoji": "🏃"}, {"l": "C", "text": "Teriak", "emoji": "🗣️"}, {"l": "D", "text": "Main bola", "emoji": "⚽"}], "ans": 0}, {"q": "Jika diberi hadiah oleh teman, kita mengucapkan apa?", "visual": "🎁", "options": [{"l": "A", "text": "Marah", "emoji": "😠"}, {"l": "B", "text": "Terima kasih", "emoji": "😊"}, {"l": "C", "text": "Diam saja", "emoji": "😶"}, {"l": "D", "text": "Menangis", "emoji": "😢"}], "ans": 1}, {"q": "Saat berangkat ke sekolah, kita berpamitan kepada siapa?", "visual": "👨‍👩‍👧", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Pohon", "emoji": "🌳"}, {"l": "C", "text": "Ayah dan Ibu", "emoji": "👨‍👩‍👧"}, {"l": "D", "text": "Mobil", "emoji": "🚗"}], "ans": 2}, {"q": "Makanan sehat yang membuat tubuh kuat adalah?", "visual": "🥦🍎", "options": [{"l": "A", "text": "Permen saja", "emoji": "🍭"}, {"l": "B", "text": "Es batu", "emoji": "🧊"}, {"l": "C", "text": "Kerupuk saja", "emoji": "🍘"}, {"l": "D", "text": "Sayur dan buah", "emoji": "🥦"}], "ans": 3}, {"q": "Saat mandi kita membersihkan badan menggunakan apa?", "visual": "🚿", "options": [{"l": "A", "text": "Air dan sabun", "emoji": "🧼"}, {"l": "B", "text": "Pasir", "emoji": "🏖️"}, {"l": "C", "text": "Tanah", "emoji": "🪵"}, {"l": "D", "text": "Kertas", "emoji": "📄"}], "ans": 0}, {"q": "Jika berbuat salah kepada teman, kita harus mengucapkan apa?", "visual": "🤝", "options": [{"l": "A", "text": "Hore", "emoji": "🎉"}, {"l": "B", "text": "Minta maaf", "emoji": "🙏"}, {"l": "C", "text": "Dadah", "emoji": "👋"}, {"l": "D", "text": "Halo", "emoji": "😊"}], "ans": 1}]}]}, "5": {"label": "Usia 5 Tahun (TK A - TK B)", "badge": "🐰 Kelompok 5 Tahun", "color": "#4ECDC4", "desc": "Berhitung 1-10, huruf awal, profesi, dan alam sekitar", "modules": [{"id": 1, "title": "Habitat & Ciri Hewan", "icon": "🦁", "desc": "Tempat hidup & makanan hewan", "questions": [{"q": "Hewan apa yang dijuluki raja hutan dan mengaum keras?", "visual": "🦁", "options": [{"l": "A", "text": "Singa", "emoji": "🦁"}, {"l": "B", "text": "Kelinci", "emoji": "🐰"}, {"l": "C", "text": "Kambing", "emoji": "🐐"}, {"l": "D", "text": "Bebek", "emoji": "🦆"}], "ans": 0}, {"q": "Hewan apa yang menghasilkan madu manis dan bisa terbang?", "visual": "🐝", "options": [{"l": "A", "text": "Semut", "emoji": "🐜"}, {"l": "B", "text": "Lebah", "emoji": "🐝"}, {"l": "C", "text": "Cacing", "emoji": "🪱"}, {"l": "D", "text": "Laba-laba", "emoji": "🕷️"}], "ans": 1}, {"q": "Hewan apa yang berjalan sangat lambat dan membawa rumahnya di punggung?", "visual": "🐢", "options": [{"l": "A", "text": "Kuda", "emoji": "🐴"}, {"l": "B", "text": "Harimau", "emoji": "🐯"}, {"l": "C", "text": "Kura-kura", "emoji": "🐢"}, {"l": "D", "text": "Rusa", "emoji": "🦌"}], "ans": 2}, {"q": "Hewan apa yang bisa hidup di air dan juga melompat di darat?", "visual": "🐸", "options": [{"l": "A", "text": "Ikan Paus", "emoji": "🐋"}, {"l": "B", "text": "Burung Elang", "emoji": "🦅"}, {"l": "C", "text": "Singa", "emoji": "🦁"}, {"l": "D", "text": "Katak", "emoji": "🐸"}], "ans": 3}, {"q": "Hewan apa yang tubuhnya belang hitam dan putih seperti kuda?", "visual": "🦓", "options": [{"l": "A", "text": "Zebra", "emoji": "🦓"}, {"l": "B", "text": "Gajah", "emoji": "🐘"}, {"l": "C", "text": "Beruang", "emoji": "🐻"}, {"l": "D", "text": "Kucing", "emoji": "🐱"}], "ans": 0}, {"q": "Hewan apa yang berkokok kukuruyuk membangunkan kita di pagi hari?", "visual": "🐓", "options": [{"l": "A", "text": "Burung Hantu", "emoji": "🦉"}, {"l": "B", "text": "Ayam Jago", "emoji": "🐓"}, {"l": "C", "text": "Kelelawar", "emoji": "🦇"}, {"l": "D", "text": "Ikan", "emoji": "🐟"}], "ans": 1}, {"q": "Hewan apa yang suka makan bambu dan berwarna hitam putih?", "visual": "🐼", "options": [{"l": "A", "text": "Buaya", "emoji": "🐊"}, {"l": "B", "text": "Jerapah", "emoji": "🦒"}, {"l": "C", "text": "Panda", "emoji": "🐼"}, {"l": "D", "text": "Rubah", "emoji": "🦊"}], "ans": 2}, {"q": "Hewan apa yang tidur di siang hari dan bangun di malam hari?", "visual": "🦉", "options": [{"l": "A", "text": "Ayam", "emoji": "🐔"}, {"l": "B", "text": "Kupu-kupu", "emoji": "🦋"}, {"l": "C", "text": "Lebah", "emoji": "🐝"}, {"l": "D", "text": "Burung Hantu", "emoji": "🦉"}], "ans": 3}, {"q": "Hewan apa yang memiliki delapan kaki dan membuat jaring?", "visual": "🕷️", "options": [{"l": "A", "text": "Laba-laba", "emoji": "🕷️"}, {"l": "B", "text": "Ular", "emoji": "🐍"}, {"l": "C", "text": "Ikan", "emoji": "🐟"}, {"l": "D", "text": "Siput", "emoji": "🐌"}], "ans": 0}, {"q": "Hewan apa yang melata di tanah dan tidak memiliki kaki?", "visual": "🐍", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Ular", "emoji": "🐍"}, {"l": "C", "text": "Ayam", "emoji": "🐔"}, {"l": "D", "text": "Sapi", "emoji": "🐮"}], "ans": 1}]}, {"id": 2, "title": "Sayur & Buah Sehat", "icon": "🥕", "desc": "Manfaat & ciri sayur buah", "questions": [{"q": "Sayuran apa yang berwarna oranye dan baik untuk kesehatan mata?", "visual": "🥕", "options": [{"l": "A", "text": "Wortel", "emoji": "🥕"}, {"l": "B", "text": "Bayam", "emoji": "🥬"}, {"l": "C", "text": "Terong", "emoji": "🍆"}, {"l": "D", "text": "Jagung", "emoji": "🌽"}], "ans": 0}, {"q": "Sayuran apa yang bijinya berwarna kuning dan manis saat direbus?", "visual": "🌽", "options": [{"l": "A", "text": "Tomat", "emoji": "🍅"}, {"l": "B", "text": "Jagung", "emoji": "🌽"}, {"l": "C", "text": "Brokoli", "emoji": "🥦"}, {"l": "D", "text": "Cabai", "emoji": "🌶️"}], "ans": 1}, {"q": "Buah apa yang kulitnya berduri tajam tetapi baunya harum?", "visual": "🦔", "options": [{"l": "A", "text": "Melon", "emoji": "🍈"}, {"l": "B", "text": "Pisang", "emoji": "🍌"}, {"l": "C", "text": "Durian", "emoji": "🦔"}, {"l": "D", "text": "Anggur", "emoji": "🍇"}], "ans": 2}, {"q": "Sayuran hijau apa yang bentuknya mirip pohon kecil?", "visual": "🥦", "options": [{"l": "A", "text": "Kentang", "emoji": "🥔"}, {"l": "B", "text": "Bawang", "emoji": "🧅"}, {"l": "C", "text": "Timun", "emoji": "🥒"}, {"l": "D", "text": "Brokoli", "emoji": "🥦"}], "ans": 3}, {"q": "Sayuran apa yang rasanya pedas dan berwarna merah?", "visual": "🌶️", "options": [{"l": "A", "text": "Cabai", "emoji": "🌶️"}, {"l": "B", "text": "Kubis", "emoji": "🥬"}, {"l": "C", "text": "Labu", "emoji": "🎃"}, {"l": "D", "text": "Jamur", "emoji": "🍄"}], "ans": 0}, {"q": "Buah apa yang rasanya manis segar dan kulitnya berwarna hijau tua dengan garis?", "visual": "🍉", "options": [{"l": "A", "text": "Lemon", "emoji": "🍋"}, {"l": "B", "text": "Semangka", "emoji": "🍉"}, {"l": "C", "text": "Stroberi", "emoji": "🍓"}, {"l": "D", "text": "Ceri", "emoji": "🍒"}], "ans": 1}, {"q": "Sayuran apa yang berwarna ungu dan bentuknya lonjong?", "visual": "🍆", "options": [{"l": "A", "text": "Wortel", "emoji": "🥕"}, {"l": "B", "text": "Jagung", "emoji": "🌽"}, {"l": "C", "text": "Terong", "emoji": "🍆"}, {"l": "D", "text": "Bayam", "emoji": "🥬"}], "ans": 2}, {"q": "Buah apa yang dagingnya berwarna hijau lembut dan sering dibuat jus?", "visual": "🥑", "options": [{"l": "A", "text": "Jeruk", "emoji": "🍊"}, {"l": "B", "text": "Apel", "emoji": "🍎"}, {"l": "C", "text": "Anggur", "emoji": "🍇"}, {"l": "D", "text": "Alpukat", "emoji": "🥑"}], "ans": 3}, {"q": "Sayuran apa yang berwarna merah dan sering dimasak menjadi saus?", "visual": "🍅", "options": [{"l": "A", "text": "Tomat", "emoji": "🍅"}, {"l": "B", "text": "Brokoli", "emoji": "🥦"}, {"l": "C", "text": "Jagung", "emoji": "🌽"}, {"l": "D", "text": "Kentang", "emoji": "🥔"}], "ans": 0}, {"q": "Buah apa yang kulitnya cokelat berbulu halus dan dagingnya hijau segar?", "visual": "🥝", "options": [{"l": "A", "text": "Pisang", "emoji": "🍌"}, {"l": "B", "text": "Kiwi", "emoji": "🥝"}, {"l": "C", "text": "Kelapa", "emoji": "🥥"}, {"l": "D", "text": "Semangka", "emoji": "🍉"}], "ans": 1}]}, {"id": 3, "title": "Warna & Lalu Lintas", "icon": "🚦", "desc": "Arti warna & pencampuran", "questions": [{"q": "Lampu lalu lintas warna apa yang artinya kendaraan harus berhenti?", "visual": "🚦", "options": [{"l": "A", "text": "Merah", "emoji": "🔴"}, {"l": "B", "text": "Hijau", "emoji": "🟢"}, {"l": "C", "text": "Biru", "emoji": "🔵"}, {"l": "D", "text": "Putih", "emoji": "⚪"}], "ans": 0}, {"q": "Lampu lalu lintas warna apa yang artinya kendaraan boleh jalan?", "visual": "🚗", "options": [{"l": "A", "text": "Merah", "emoji": "🔴"}, {"l": "B", "text": "Hijau", "emoji": "🟢"}, {"l": "C", "text": "Kuning", "emoji": "🟡"}, {"l": "D", "text": "Hitam", "emoji": "⚫"}], "ans": 1}, {"q": "Lampu lalu lintas warna apa yang artinya hati-hati atau bersiap?", "visual": "⚠️", "options": [{"l": "A", "text": "Biru", "emoji": "🔵"}, {"l": "B", "text": "Ungu", "emoji": "🟣"}, {"l": "C", "text": "Kuning", "emoji": "🟡"}, {"l": "D", "text": "Putih", "emoji": "⚪"}], "ans": 2}, {"q": "Apa dua warna bendera negara kita Indonesia?", "visual": "🇮🇩", "options": [{"l": "A", "text": "Biru Putih", "emoji": "🔵"}, {"l": "B", "text": "Hijau Kuning", "emoji": "🟢"}, {"l": "C", "text": "Merah Biru", "emoji": "🔴"}, {"l": "D", "text": "Merah Putih", "emoji": "🇮🇩"}], "ans": 3}, {"q": "Jika warna merah dicampur dengan kuning menjadi warna apa?", "visual": "🎨", "options": [{"l": "A", "text": "Oranye", "emoji": "🟠"}, {"l": "B", "text": "Biru", "emoji": "🔵"}, {"l": "C", "text": "Hitam", "emoji": "⚫"}, {"l": "D", "text": "Putih", "emoji": "⚪"}], "ans": 0}, {"q": "Jika warna biru dicampur dengan kuning menjadi warna apa?", "visual": "🖌️", "options": [{"l": "A", "text": "Merah", "emoji": "🔴"}, {"l": "B", "text": "Hijau", "emoji": "🟢"}, {"l": "C", "text": "Ungu", "emoji": "🟣"}, {"l": "D", "text": "Cokelat", "emoji": "🟤"}], "ans": 1}, {"q": "Pelangi muncul di langit dengan banyak warna indah setelah cuaca apa?", "visual": "🌈", "options": [{"l": "A", "text": "Salju", "emoji": "❄️"}, {"l": "B", "text": "Malam", "emoji": "🌙"}, {"l": "C", "text": "Hujan", "emoji": "🌧️"}, {"l": "D", "text": "Angin", "emoji": "💨"}], "ans": 2}, {"q": "Seragam anak SD di Indonesia bawahannya berwarna apa?", "visual": "🎒", "options": [{"l": "A", "text": "Hijau", "emoji": "🟢"}, {"l": "B", "text": "Kuning", "emoji": "🟡"}, {"l": "C", "text": "Hitam", "emoji": "⚫"}, {"l": "D", "text": "Merah", "emoji": "🔴"}], "ans": 3}, {"q": "Apa warna awan mendung saat akan turun hujan?", "visual": "🌧️", "options": [{"l": "A", "text": "Abu-abu Gelap", "emoji": "🩶"}, {"l": "B", "text": "Merah Muda", "emoji": "🩷"}, {"l": "C", "text": "Kuning Cerah", "emoji": "🟡"}, {"l": "D", "text": "Oranye", "emoji": "🟠"}], "ans": 0}, {"q": "Apa warna gigi yang sehat dan bersih?", "visual": "🦷", "options": [{"l": "A", "text": "Hitam", "emoji": "⚫"}, {"l": "B", "text": "Putih", "emoji": "⚪"}, {"l": "C", "text": "Kuning", "emoji": "🟡"}, {"l": "D", "text": "Hijau", "emoji": "🟢"}], "ans": 1}]}, {"id": 4, "title": "Berhitung 1 - 10", "icon": "🔢", "desc": "Menghitung & penjumlahan awal", "questions": [{"q": "Berapa hasil dari satu apel ditambah satu apel?", "visual": "🍎➕🍎", "options": [{"l": "A", "text": "Dua", "emoji": "2️⃣"}, {"l": "B", "text": "Satu", "emoji": "1️⃣"}, {"l": "C", "text": "Empat", "emoji": "4️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 0}, {"q": "Berapa hasil dari dua permen ditambah satu permen?", "visual": "🍬🍬➕🍬", "options": [{"l": "A", "text": "Satu", "emoji": "1️⃣"}, {"l": "B", "text": "Tiga", "emoji": "3️⃣"}, {"l": "C", "text": "Lima", "emoji": "5️⃣"}, {"l": "D", "text": "Enam", "emoji": "6️⃣"}], "ans": 1}, {"q": "Ada berapa jumlah kaki seekor kucing?", "visual": "🐱", "options": [{"l": "A", "text": "Dua", "emoji": "2️⃣"}, {"l": "B", "text": "Tiga", "emoji": "3️⃣"}, {"l": "C", "text": "Empat", "emoji": "4️⃣"}, {"l": "D", "text": "Enam", "emoji": "6️⃣"}], "ans": 2}, {"q": "Ada berapa jumlah jari di kedua tangan kita?", "visual": "🙌", "options": [{"l": "A", "text": "Lima", "emoji": "5️⃣"}, {"l": "B", "text": "Enam", "emoji": "6️⃣"}, {"l": "C", "text": "Delapan", "emoji": "8️⃣"}, {"l": "D", "text": "Sepuluh", "emoji": "🔟"}], "ans": 3}, {"q": "Angka berapa yang muncul setelah angka lima?", "visual": "4️⃣5️⃣❓", "options": [{"l": "A", "text": "Enam", "emoji": "6️⃣"}, {"l": "B", "text": "Empat", "emoji": "4️⃣"}, {"l": "C", "text": "Tiga", "emoji": "3️⃣"}, {"l": "D", "text": "Satu", "emoji": "1️⃣"}], "ans": 0}, {"q": "Berapa hasil dari tiga bintang ditambah dua bintang?", "visual": "⭐⭐⭐➕⭐⭐", "options": [{"l": "A", "text": "Empat", "emoji": "4️⃣"}, {"l": "B", "text": "Lima", "emoji": "5️⃣"}, {"l": "C", "text": "Dua", "emoji": "2️⃣"}, {"l": "D", "text": "Tujuh", "emoji": "7️⃣"}], "ans": 1}, {"q": "Ada berapa hari dalam satu minggu?", "visual": "📅", "options": [{"l": "A", "text": "Lima", "emoji": "5️⃣"}, {"l": "B", "text": "Enam", "emoji": "6️⃣"}, {"l": "C", "text": "Tujuh", "emoji": "7️⃣"}, {"l": "D", "text": "Sepuluh", "emoji": "🔟"}], "ans": 2}, {"q": "Ada berapa jumlah kaki seekor laba-laba?", "visual": "🕷️", "options": [{"l": "A", "text": "Dua", "emoji": "2️⃣"}, {"l": "B", "text": "Empat", "emoji": "4️⃣"}, {"l": "C", "text": "Enam", "emoji": "6️⃣"}, {"l": "D", "text": "Delapan", "emoji": "8️⃣"}], "ans": 3}, {"q": "Jika punya tiga kue lalu dimakan satu, sisa berapa kue?", "visual": "🍪🍪🍪", "options": [{"l": "A", "text": "Dua", "emoji": "2️⃣"}, {"l": "B", "text": "Tiga", "emoji": "3️⃣"}, {"l": "C", "text": "Empat", "emoji": "4️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 0}, {"q": "Angka berapa yang muncul sebelum angka sepuluh?", "visual": "7️⃣8️⃣❓🔟", "options": [{"l": "A", "text": "Delapan", "emoji": "8️⃣"}, {"l": "B", "text": "Sembilan", "emoji": "9️⃣"}, {"l": "C", "text": "Enam", "emoji": "6️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 1}]}, {"id": 5, "title": "Mengenal Huruf Awal", "icon": "🔤", "desc": "Huruf depan nama benda", "questions": [{"q": "Kata Apel dimulai dengan huruf apa?", "visual": "🍎", "options": [{"l": "A", "text": "Huruf A", "emoji": "🅰️"}, {"l": "B", "text": "Huruf B", "emoji": "🅱️"}, {"l": "C", "text": "Huruf C", "emoji": "©️"}, {"l": "D", "text": "Huruf D", "emoji": "🇩"}], "ans": 0}, {"q": "Kata Bola dimulai dengan huruf apa?", "visual": "⚽", "options": [{"l": "A", "text": "Huruf A", "emoji": "🅰️"}, {"l": "B", "text": "Huruf B", "emoji": "🅱️"}, {"l": "C", "text": "Huruf K", "emoji": "🇰"}, {"l": "D", "text": "Huruf M", "emoji": "🇲"}], "ans": 1}, {"q": "Hewan apa yang namanya dimulai dengan huruf I?", "visual": "🐟", "options": [{"l": "A", "text": "Gajah", "emoji": "🐘"}, {"l": "B", "text": "Sapi", "emoji": "🐮"}, {"l": "C", "text": "Ikan", "emoji": "🐟"}, {"l": "D", "text": "Rusa", "emoji": "🦌"}], "ans": 2}, {"q": "Kata Matahari dimulai dengan huruf apa?", "visual": "☀️", "options": [{"l": "A", "text": "Huruf S", "emoji": "🇸"}, {"l": "B", "text": "Huruf P", "emoji": "🇵"}, {"l": "C", "text": "Huruf L", "emoji": "🇱"}, {"l": "D", "text": "Huruf M", "emoji": "🇲"}], "ans": 3}, {"q": "Hewan apa yang namanya dimulai dengan huruf K?", "visual": "🐱", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Ayam", "emoji": "🐔"}, {"l": "C", "text": "Bebek", "emoji": "🦆"}, {"l": "D", "text": "Singa", "emoji": "🦁"}], "ans": 0}, {"q": "Huruf pertama dalam abjad adalah huruf apa?", "visual": "🔤", "options": [{"l": "A", "text": "Huruf Z", "emoji": "🇿"}, {"l": "B", "text": "Huruf A", "emoji": "🅰️"}, {"l": "C", "text": "Huruf M", "emoji": "🇲"}, {"l": "D", "text": "Huruf O", "emoji": "🅾️"}], "ans": 1}, {"q": "Kata Rumah dimulai dengan huruf apa?", "visual": "🏠", "options": [{"l": "A", "text": "Huruf B", "emoji": "🅱️"}, {"l": "B", "text": "Huruf T", "emoji": "🇹"}, {"l": "C", "text": "Huruf R", "emoji": "🇷"}, {"l": "D", "text": "Huruf G", "emoji": "🇬"}], "ans": 2}, {"q": "Kata Topi dimulai dengan huruf apa?", "visual": "🎩", "options": [{"l": "A", "text": "Huruf K", "emoji": "🇰"}, {"l": "B", "text": "Huruf S", "emoji": "🇸"}, {"l": "C", "text": "Huruf B", "emoji": "🅱️"}, {"l": "D", "text": "Huruf T", "emoji": "🇹"}], "ans": 3}, {"q": "Buah apa yang dimulai dengan huruf J?", "visual": "🍊", "options": [{"l": "A", "text": "Jeruk", "emoji": "🍊"}, {"l": "B", "text": "Pisang", "emoji": "🍌"}, {"l": "C", "text": "Melon", "emoji": "🍈"}, {"l": "D", "text": "Nanas", "emoji": "🍍"}], "ans": 0}, {"q": "Huruf terakhir dalam urutan abjad adalah huruf apa?", "visual": "🏁", "options": [{"l": "A", "text": "Huruf A", "emoji": "🅰️"}, {"l": "B", "text": "Huruf Z", "emoji": "🇿"}, {"l": "C", "text": "Huruf B", "emoji": "🅱️"}, {"l": "D", "text": "Huruf C", "emoji": "©️"}], "ans": 1}]}, {"id": 6, "title": "Bentuk Geometri", "icon": "🔺", "desc": "Mengenal sisi & sudut bentuk", "questions": [{"q": "Bentuk apa yang memiliki tiga sisi dan tiga sudut lancip?", "visual": "🔺", "options": [{"l": "A", "text": "Segitiga", "emoji": "🔺"}, {"l": "B", "text": "Lingkaran", "emoji": "⭕"}, {"l": "C", "text": "Persegi", "emoji": "🟦"}, {"l": "D", "text": "Oval", "emoji": "🥚"}], "ans": 0}, {"q": "Bentuk apa yang memiliki empat sisi sama panjang?", "visual": "🟦", "options": [{"l": "A", "text": "Segitiga", "emoji": "🔺"}, {"l": "B", "text": "Persegi", "emoji": "🟦"}, {"l": "C", "text": "Lingkaran", "emoji": "⭕"}, {"l": "D", "text": "Bintang", "emoji": "⭐"}], "ans": 1}, {"q": "Telur ayam bentuknya lonjong seperti apa?", "visual": "🥚", "options": [{"l": "A", "text": "Persegi", "emoji": "🟦"}, {"l": "B", "text": "Segitiga", "emoji": "🔺"}, {"l": "C", "text": "Oval", "emoji": "🥚"}, {"l": "D", "text": "Kotak", "emoji": "📦"}], "ans": 2}, {"q": "Papan tulis di kelas biasanya berbentuk apa?", "visual": "🟩", "options": [{"l": "A", "text": "Lingkaran", "emoji": "⭕"}, {"l": "B", "text": "Segitiga", "emoji": "🔺"}, {"l": "C", "text": "Bintang", "emoji": "⭐"}, {"l": "D", "text": "Persegi Panjang", "emoji": "🟩"}], "ans": 3}, {"q": "Bentuk apa yang tidak memiliki sudut sama sekali?", "visual": "⭕", "options": [{"l": "A", "text": "Lingkaran", "emoji": "⭕"}, {"l": "B", "text": "Segitiga", "emoji": "🔺"}, {"l": "C", "text": "Persegi", "emoji": "🟦"}, {"l": "D", "text": "Bintang", "emoji": "⭐"}], "ans": 0}, {"q": "Bentuk bulan di langit yang melengkung tipis disebut?", "visual": "🌙", "options": [{"l": "A", "text": "Bulan Purnama", "emoji": "🌕"}, {"l": "B", "text": "Bulan Sabit", "emoji": "🌙"}, {"l": "C", "text": "Kotak", "emoji": "🟦"}, {"l": "D", "text": "Segitiga", "emoji": "🔺"}], "ans": 1}, {"q": "Pintu rumah dan buku tulis biasanya berbentuk apa?", "visual": "🚪", "options": [{"l": "A", "text": "Lingkaran", "emoji": "⭕"}, {"l": "B", "text": "Segitiga", "emoji": "🔺"}, {"l": "C", "text": "Persegi Panjang", "emoji": "🟩"}, {"l": "D", "text": "Oval", "emoji": "🥚"}], "ans": 2}, {"q": "Jam dinding bundar berbentuk apa?", "visual": "🕒", "options": [{"l": "A", "text": "Segitiga", "emoji": "🔺"}, {"l": "B", "text": "Kotak", "emoji": "🟦"}, {"l": "C", "text": "Bintang", "emoji": "⭐"}, {"l": "D", "text": "Lingkaran", "emoji": "⭕"}], "ans": 3}, {"q": "Topi ulang tahun yang kerucut tampak depan berbentuk apa?", "visual": "🥳", "options": [{"l": "A", "text": "Segitiga", "emoji": "🔺"}, {"l": "B", "text": "Kotak", "emoji": "🟦"}, {"l": "C", "text": "Lingkaran", "emoji": "⭕"}, {"l": "D", "text": "Hati", "emoji": "❤️"}], "ans": 0}, {"q": "Layar televisi di ruang tamu berbentuk apa?", "visual": "📺", "options": [{"l": "A", "text": "Lingkaran", "emoji": "⭕"}, {"l": "B", "text": "Persegi Panjang", "emoji": "🟩"}, {"l": "C", "text": "Segitiga", "emoji": "🔺"}, {"l": "D", "text": "Bintang", "emoji": "⭐"}], "ans": 1}]}, {"id": 7, "title": "Panca Indera Kita", "icon": "👀", "desc": "Kegunaan anggota tubuh", "questions": [{"q": "Kita merasakan rasa manis permen dan asin garam dengan apa?", "visual": "👅", "options": [{"l": "A", "text": "Lidah", "emoji": "👅"}, {"l": "B", "text": "Hidung", "emoji": "👃"}, {"l": "C", "text": "Telinga", "emoji": "👂"}, {"l": "D", "text": "Mata", "emoji": "👁️"}], "ans": 0}, {"q": "Kita mencium bau harum bunga melati menggunakan apa?", "visual": "👃", "options": [{"l": "A", "text": "Mata", "emoji": "👁️"}, {"l": "B", "text": "Hidung", "emoji": "👃"}, {"l": "C", "text": "Tangan", "emoji": "✋"}, {"l": "D", "text": "Kaki", "emoji": "🦶"}], "ans": 1}, {"q": "Kita mendengarkan lagu dan suara Ibu Guru menggunakan apa?", "visual": "👂", "options": [{"l": "A", "text": "Mulut", "emoji": "👄"}, {"l": "B", "text": "Hidung", "emoji": "👃"}, {"l": "C", "text": "Telinga", "emoji": "👂"}, {"l": "D", "text": "Mata", "emoji": "👁️"}], "ans": 2}, {"q": "Kita melihat warna pelangi yang indah menggunakan apa?", "visual": "👁️", "options": [{"l": "A", "text": "Telinga", "emoji": "👂"}, {"l": "B", "text": "Kaki", "emoji": "🦶"}, {"l": "C", "text": "Tangan", "emoji": "✋"}, {"l": "D", "text": "Mata", "emoji": "👁️"}], "ans": 3}, {"q": "Kita meraba permukaan benda halus dan kasar dengan apa?", "visual": "✋", "options": [{"l": "A", "text": "Kulit Tangan", "emoji": "✋"}, {"l": "B", "text": "Rambut", "emoji": "💇"}, {"l": "C", "text": "Gigi", "emoji": "🦷"}, {"l": "D", "text": "Telinga", "emoji": "👂"}], "ans": 0}, {"q": "Kita menulis dan menggambar menggunakan anggota tubuh apa?", "visual": "✏️", "options": [{"l": "A", "text": "Kaki", "emoji": "🦶"}, {"l": "B", "text": "Tangan", "emoji": "✋"}, {"l": "C", "text": "Hidung", "emoji": "👃"}, {"l": "D", "text": "Telinga", "emoji": "👂"}], "ans": 1}, {"q": "Kita menendang bola dan berlari menggunakan apa?", "visual": "⚽", "options": [{"l": "A", "text": "Tangan", "emoji": "✋"}, {"l": "B", "text": "Mata", "emoji": "👁️"}, {"l": "C", "text": "Kaki", "emoji": "🦶"}, {"l": "D", "text": "Mulut", "emoji": "👄"}], "ans": 2}, {"q": "Bagian tubuh yang melindungi mata dari keringat di dahi adalah?", "visual": "🤨", "options": [{"l": "A", "text": "Gigi", "emoji": "🦷"}, {"l": "B", "text": "Kuku", "emoji": "💅"}, {"l": "C", "text": "Lutut", "emoji": "🦵"}, {"l": "D", "text": "Alis", "emoji": "🤨"}], "ans": 3}, {"q": "Agar kuku tidak panjang dan kotor, kita harus rajin apa?", "visual": "✂️", "options": [{"l": "A", "text": "Memotong kuku", "emoji": "✂️"}, {"l": "B", "text": "Makan es", "emoji": "🍦"}, {"l": "C", "text": "Lari pagi", "emoji": "🏃"}, {"l": "D", "text": "Menyanyi", "emoji": "🎤"}], "ans": 0}, {"q": "Kita mengunyah makanan hingga halus menggunakan apa?", "visual": "🦷", "options": [{"l": "A", "text": "Hidung", "emoji": "👃"}, {"l": "B", "text": "Gigi", "emoji": "🦷"}, {"l": "C", "text": "Telinga", "emoji": "👂"}, {"l": "D", "text": "Mata", "emoji": "👁️"}], "ans": 1}]}, {"id": 8, "title": "Profesi & Cita-Cita", "icon": "👨‍⚕️", "desc": "Mengenal berbagai pekerjaan", "questions": [{"q": "Siapa yang memeriksa dan mengobati orang sakit di rumah sakit?", "visual": "👨‍⚕️", "options": [{"l": "A", "text": "Dokter", "emoji": "👨‍⚕️"}, {"l": "B", "text": "Koki", "emoji": "👨‍🍳"}, {"l": "C", "text": "Petani", "emoji": "👨‍🌾"}, {"l": "D", "text": "Pilot", "emoji": "👨‍✈️"}], "ans": 0}, {"q": "Siapa yang mengajar anak-anak belajar di sekolah?", "visual": "👩‍🏫", "options": [{"l": "A", "text": "Nelayan", "emoji": "🎣"}, {"l": "B", "text": "Guru", "emoji": "👩‍🏫"}, {"l": "C", "text": "Montir", "emoji": "👨‍🔧"}, {"l": "D", "text": "Pelukis", "emoji": "👨‍🎨"}], "ans": 1}, {"q": "Siapa yang mengemudikan pesawat terbang di udara?", "visual": "👨‍✈️", "options": [{"l": "A", "text": "Sopir", "emoji": "🚌"}, {"l": "B", "text": "Masinis", "emoji": "🚆"}, {"l": "C", "text": "Pilot", "emoji": "👨‍✈️"}, {"l": "D", "text": "Nakhoda", "emoji": "🚢"}], "ans": 2}, {"q": "Siapa yang memasak makanan lezat di dapur restoran?", "visual": "👨‍🍳", "options": [{"l": "A", "text": "Polisi", "emoji": "👮"}, {"l": "B", "text": "Dokter", "emoji": "👨‍⚕️"}, {"l": "C", "text": "Petani", "emoji": "👨‍🌾"}, {"l": "D", "text": "Koki", "emoji": "👨‍🍳"}], "ans": 3}, {"q": "Siapa yang mengatur lalu lintas jalan raya dan menjaga keamanan?", "visual": "👮", "options": [{"l": "A", "text": "Polisi", "emoji": "👮"}, {"l": "B", "text": "Penyanyi", "emoji": "🎤"}, {"l": "C", "text": "Pelukis", "emoji": "👨‍🎨"}, {"l": "D", "text": "Nelayan", "emoji": "🎣"}], "ans": 0}, {"q": "Siapa yang menanam padi dan sayuran di sawah?", "visual": "👨‍🌾", "options": [{"l": "A", "text": "Pilot", "emoji": "👨‍✈️"}, {"l": "B", "text": "Petani", "emoji": "👨‍🌾"}, {"l": "C", "text": "Guru", "emoji": "👩‍🏫"}, {"l": "D", "text": "Astronot", "emoji": "👨‍🚀"}], "ans": 1}, {"q": "Siapa yang berani memadamkan api saat terjadi kebakaran?", "visual": "👨‍🚒", "options": [{"l": "A", "text": "Koki", "emoji": "👨‍🍳"}, {"l": "B", "text": "Nelayan", "emoji": "🎣"}, {"l": "C", "text": "Pemadam Kebakaran", "emoji": "👨‍🚒"}, {"l": "D", "text": "Dokter", "emoji": "👨‍⚕️"}], "ans": 2}, {"q": "Siapa yang pergi ke laut mencari ikan dengan perahu?", "visual": "🎣", "options": [{"l": "A", "text": "Guru", "emoji": "👩‍🏫"}, {"l": "B", "text": "Polisi", "emoji": "👮"}, {"l": "C", "text": "Pilot", "emoji": "👨‍✈️"}, {"l": "D", "text": "Nelayan", "emoji": "🎣"}], "ans": 3}, {"q": "Siapa yang terbang ke luar angkasa memakai roket?", "visual": "👨‍🚀", "options": [{"l": "A", "text": "Astronot", "emoji": "👨‍🚀"}, {"l": "B", "text": "Petani", "emoji": "👨‍🌾"}, {"l": "C", "text": "Koki", "emoji": "👨‍🍳"}, {"l": "D", "text": "Masinis", "emoji": "🚆"}], "ans": 0}, {"q": "Siapa yang mengemudikan kereta api?", "visual": "🚆", "options": [{"l": "A", "text": "Pilot", "emoji": "👨‍✈️"}, {"l": "B", "text": "Masinis", "emoji": "🚆"}, {"l": "C", "text": "Dokter", "emoji": "👨‍⚕️"}, {"l": "D", "text": "Polisi", "emoji": "👮"}], "ans": 1}]}, {"id": 9, "title": "Transportasi & Rambu", "icon": "🚆", "desc": "Tempat berhenti kendaraan", "questions": [{"q": "Di mana tempat pesawat terbang mendarat dan lepas landas?", "visual": "✈️", "options": [{"l": "A", "text": "Bandara", "emoji": "🛫"}, {"l": "B", "text": "Stasiun", "emoji": "🚉"}, {"l": "C", "text": "Pelabuhan", "emoji": "⚓"}, {"l": "D", "text": "Terminal", "emoji": "🚏"}], "ans": 0}, {"q": "Di mana tempat kereta api berhenti menaikkan penumpang?", "visual": "🚆", "options": [{"l": "A", "text": "Bandara", "emoji": "🛫"}, {"l": "B", "text": "Stasiun", "emoji": "🚉"}, {"l": "C", "text": "Pelabuhan", "emoji": "⚓"}, {"l": "D", "text": "Sawah", "emoji": "🌾"}], "ans": 1}, {"q": "Di mana tempat kapal laut besar bersandar?", "visual": "🚢", "options": [{"l": "A", "text": "Terminal", "emoji": "🚏"}, {"l": "B", "text": "Stasiun", "emoji": "🚉"}, {"l": "C", "text": "Pelabuhan", "emoji": "⚓"}, {"l": "D", "text": "Bandara", "emoji": "🛫"}], "ans": 2}, {"q": "Saat naik sepeda motor, kita wajib memakai apa di kepala?", "visual": "⛑️", "options": [{"l": "A", "text": "Payung", "emoji": "☂️"}, {"l": "B", "text": "Mahkota", "emoji": "👑"}, {"l": "C", "text": "Kacamata Renang", "emoji": "🥽"}, {"l": "D", "text": "Helm", "emoji": "⛑️"}], "ans": 3}, {"q": "Saat naik mobil, kita harus memasang apa demi keselamatan?", "visual": "🚗", "options": [{"l": "A", "text": "Sabuk Pengaman", "emoji": "🔒"}, {"l": "B", "text": "Topi Ulang Tahun", "emoji": "🥳"}, {"l": "C", "text": "Payung", "emoji": "☂️"}, {"l": "D", "text": "Selimut", "emoji": "🛌"}], "ans": 0}, {"q": "Di mana tempat pejalan kaki menyeberang jalan yang bergaris putih?", "visual": "🚸", "options": [{"l": "A", "text": "Rel Kereta", "emoji": "🛤️"}, {"l": "B", "text": "Zebra Cross", "emoji": "🚸"}, {"l": "C", "text": "Tengah Sungai", "emoji": "🏞️"}, {"l": "D", "text": "Atap Rumah", "emoji": "🏠"}], "ans": 1}, {"q": "Kendaraan tradisional beroda tiga yang dikayuh pengemudinya adalah?", "visual": "🛺", "options": [{"l": "A", "text": "Pesawat", "emoji": "✈️"}, {"l": "B", "text": "Kapal Selam", "emoji": "🚤"}, {"l": "C", "text": "Becak", "emoji": "🛺"}, {"l": "D", "text": "Roket", "emoji": "🚀"}], "ans": 2}, {"q": "Kendaraan besar pengangkut barang berat di jalan raya adalah?", "visual": "🚚", "options": [{"l": "A", "text": "Sepeda", "emoji": "🚲"}, {"l": "B", "text": "Perahu", "emoji": "⛵"}, {"l": "C", "text": "Helikopter", "emoji": "🚁"}, {"l": "D", "text": "Truk", "emoji": "🚚"}], "ans": 3}, {"q": "Siapa yang mengemudikan kapal laut besar?", "visual": "🚢", "options": [{"l": "A", "text": "Nakhoda", "emoji": "🚢"}, {"l": "B", "text": "Pilot", "emoji": "👨‍✈️"}, {"l": "C", "text": "Masinis", "emoji": "🚆"}, {"l": "D", "text": "Koki", "emoji": "👨‍🍳"}], "ans": 0}, {"q": "Siapa yang mengemudikan bus dan mobil?", "visual": "🚌", "options": [{"l": "A", "text": "Pilot", "emoji": "👨‍✈️"}, {"l": "B", "text": "Sopir", "emoji": "🚌"}, {"l": "C", "text": "Masinis", "emoji": "🚆"}, {"l": "D", "text": "Nakhoda", "emoji": "🚢"}], "ans": 1}]}, {"id": 10, "title": "Alam & Cuaca", "icon": "🌦️", "desc": "Mengenal gejala alam", "questions": [{"q": "Benda langit apa yang bersinar panas di siang hari?", "visual": "☀️", "options": [{"l": "A", "text": "Matahari", "emoji": "☀️"}, {"l": "B", "text": "Bulan", "emoji": "🌙"}, {"l": "C", "text": "Bintang", "emoji": "⭐"}, {"l": "D", "text": "Awan", "emoji": "☁️"}], "ans": 0}, {"q": "Cuaca apa yang membuat air turun dari langit dan kita memakai payung?", "visual": "🌧️", "options": [{"l": "A", "text": "Cerah", "emoji": "☀️"}, {"l": "B", "text": "Hujan", "emoji": "🌧️"}, {"l": "C", "text": "Panas Terik", "emoji": "🔥"}, {"l": "D", "text": "Salju", "emoji": "❄️"}], "ans": 1}, {"q": "Tempat yang sangat luas berisi air asin dan ombak disebut?", "visual": "🌊", "options": [{"l": "A", "text": "Gunung", "emoji": "⛰️"}, {"l": "B", "text": "Hutan", "emoji": "🌲"}, {"l": "C", "text": "Laut", "emoji": "🌊"}, {"l": "D", "text": "Gurun", "emoji": "🏜️"}], "ans": 2}, {"q": "Tempat yang menjulang tinggi di daratan dan udaranya sejuk disebut?", "visual": "⛰️", "options": [{"l": "A", "text": "Pantai", "emoji": "🏖️"}, {"l": "B", "text": "Sungai", "emoji": "🏞️"}, {"l": "C", "text": "Kolam", "emoji": "🏊"}, {"l": "D", "text": "Gunung", "emoji": "⛰️"}], "ans": 3}, {"q": "Supaya udara tetap segar dan tidak banjir, kita harus rajin menanam apa?", "visual": "🌳", "options": [{"l": "A", "text": "Pohon", "emoji": "🌳"}, {"l": "B", "text": "Plastik", "emoji": "🛍️"}, {"l": "C", "text": "Sampah", "emoji": "🗑️"}, {"l": "D", "text": "Batu", "emoji": "🪨"}], "ans": 0}, {"q": "Butiran putih dingin yang turun saat musim dingin di luar negeri disebut?", "visual": "❄️", "options": [{"l": "A", "text": "Pasir", "emoji": "🏖️"}, {"l": "B", "text": "Salju", "emoji": "❄️"}, {"l": "C", "text": "Daun", "emoji": "🍂"}, {"l": "D", "text": "Batu", "emoji": "🪨"}], "ans": 1}, {"q": "Suara menggelegar keras di langit saat hujan deras disebut?", "visual": "⛈️", "options": [{"l": "A", "text": "Pelangi", "emoji": "🌈"}, {"l": "B", "text": "Angin Sepoi", "emoji": "🍃"}, {"l": "C", "text": "Petir atau Guntur", "emoji": "⛈️"}, {"l": "D", "text": "Embun", "emoji": "💧"}], "ans": 2}, {"q": "Bunga berwarna kuning cerah yang selalu menghadap ke matahari adalah?", "visual": "🌻", "options": [{"l": "A", "text": "Mawar", "emoji": "🌹"}, {"l": "B", "text": "Melati", "emoji": "🌼"}, {"l": "C", "text": "Tulip", "emoji": "🌷"}, {"l": "D", "text": "Bunga Matahari", "emoji": "🌻"}], "ans": 3}, {"q": "Air tawar yang mengalir panjang dari gunung menuju ke laut disebut?", "visual": "🏞️", "options": [{"l": "A", "text": "Sungai", "emoji": "🏞️"}, {"l": "B", "text": "Gurun", "emoji": "🏜️"}, {"l": "C", "text": "Langit", "emoji": "🌤️"}, {"l": "D", "text": "Awan", "emoji": "☁️"}], "ans": 0}, {"q": "Benda langit yang tampak di malam hari bersama bintang adalah?", "visual": "🌙", "options": [{"l": "A", "text": "Matahari", "emoji": "☀️"}, {"l": "B", "text": "Bulan", "emoji": "🌙"}, {"l": "C", "text": "Pelangi", "emoji": "🌈"}, {"l": "D", "text": "Asap", "emoji": "💨"}], "ans": 1}]}]}, "6": {"label": "Usia 6 Tahun (TK B / Persiapan SD)", "badge": "🦁 Kelompok 6 Tahun", "color": "#9B59B6", "desc": "Berhitung 1-20, membaca suku kata, waktu, dan logika persiapan SD", "modules": [{"id": 1, "title": "Berhitung Penjumlahan", "icon": "➕", "desc": "Tambah-tambahan 1 sampai 15", "questions": [{"q": "Berapa hasil dari empat ditambah tiga?", "visual": "4️⃣➕3️⃣", "options": [{"l": "A", "text": "Tujuh", "emoji": "7️⃣"}, {"l": "B", "text": "Enam", "emoji": "6️⃣"}, {"l": "C", "text": "Delapan", "emoji": "8️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 0}, {"q": "Berapa hasil dari lima ditambah lima?", "visual": "5️⃣➕5️⃣", "options": [{"l": "A", "text": "Delapan", "emoji": "8️⃣"}, {"l": "B", "text": "Sepuluh", "emoji": "🔟"}, {"l": "C", "text": "Sembilan", "emoji": "9️⃣"}, {"l": "D", "text": "Tujuh", "emoji": "7️⃣"}], "ans": 1}, {"q": "Berapa hasil dari enam ditambah dua?", "visual": "6️⃣➕2️⃣", "options": [{"l": "A", "text": "Tujuh", "emoji": "7️⃣"}, {"l": "B", "text": "Sembilan", "emoji": "9️⃣"}, {"l": "C", "text": "Delapan", "emoji": "8️⃣"}, {"l": "D", "text": "Sepuluh", "emoji": "🔟"}], "ans": 2}, {"q": "Berapa hasil dari lima ditambah empat?", "visual": "5️⃣➕4️⃣", "options": [{"l": "A", "text": "Tujuh", "emoji": "7️⃣"}, {"l": "B", "text": "Delapan", "emoji": "8️⃣"}, {"l": "C", "text": "Sepuluh", "emoji": "🔟"}, {"l": "D", "text": "Sembilan", "emoji": "9️⃣"}], "ans": 3}, {"q": "Ibu membeli enam apel, lalu Ayah membeli enam apel lagi. Berapa jumlah semua apel?", "visual": "🍎6️⃣➕6️⃣", "options": [{"l": "A", "text": "Dua Belas", "emoji": "1️⃣2️⃣"}, {"l": "B", "text": "Sepuluh", "emoji": "🔟"}, {"l": "C", "text": "Sebelas", "emoji": "1️⃣1️⃣"}, {"l": "D", "text": "Tiga Belas", "emoji": "1️⃣3️⃣"}], "ans": 0}, {"q": "Berapa hasil dari tujuh ditambah empat?", "visual": "7️⃣➕4️⃣", "options": [{"l": "A", "text": "Sepuluh", "emoji": "🔟"}, {"l": "B", "text": "Sebelas", "emoji": "1️⃣1️⃣"}, {"l": "C", "text": "Dua Belas", "emoji": "1️⃣2️⃣"}, {"l": "D", "text": "Sembilan", "emoji": "9️⃣"}], "ans": 1}, {"q": "Berapa hasil dari sepuluh ditambah lima?", "visual": "🔟➕5️⃣", "options": [{"l": "A", "text": "Dua Belas", "emoji": "1️⃣2️⃣"}, {"l": "B", "text": "Empat Belas", "emoji": "1️⃣4️⃣"}, {"l": "C", "text": "Lima Belas", "emoji": "1️⃣5️⃣"}, {"l": "D", "text": "Sebelas", "emoji": "1️⃣1️⃣"}], "ans": 2}, {"q": "Berapa hasil dari delapan ditambah enam?", "visual": "8️⃣➕6️⃣", "options": [{"l": "A", "text": "Dua Belas", "emoji": "1️⃣2️⃣"}, {"l": "B", "text": "Tiga Belas", "emoji": "1️⃣3️⃣"}, {"l": "C", "text": "Lima Belas", "emoji": "1️⃣5️⃣"}, {"l": "D", "text": "Empat Belas", "emoji": "1️⃣4️⃣"}], "ans": 3}, {"q": "Berapa hasil dari sepuluh ditambah sepuluh?", "visual": "🔟➕🔟", "options": [{"l": "A", "text": "Dua Puluh", "emoji": "2️⃣0️⃣"}, {"l": "B", "text": "Lima Belas", "emoji": "1️⃣5️⃣"}, {"l": "C", "text": "Dua Belas", "emoji": "1️⃣2️⃣"}, {"l": "D", "text": "Delapan Belas", "emoji": "1️⃣8️⃣"}], "ans": 0}, {"q": "Ada tujuh burung di pohon, datang lagi enam burung. Sekarang ada berapa burung?", "visual": "🐦7️⃣➕6️⃣", "options": [{"l": "A", "text": "Dua Belas", "emoji": "1️⃣2️⃣"}, {"l": "B", "text": "Tiga Belas", "emoji": "1️⃣3️⃣"}, {"l": "C", "text": "Sebelas", "emoji": "1️⃣1️⃣"}, {"l": "D", "text": "Empat Belas", "emoji": "1️⃣4️⃣"}], "ans": 1}]}, {"id": 2, "title": "Berhitung Pengurangan", "icon": "➖", "desc": "Belajar pengurangan sederhana", "questions": [{"q": "Berapa hasil dari lima dikurangi dua?", "visual": "5️⃣➖2️⃣", "options": [{"l": "A", "text": "Tiga", "emoji": "3️⃣"}, {"l": "B", "text": "Dua", "emoji": "2️⃣"}, {"l": "C", "text": "Empat", "emoji": "4️⃣"}, {"l": "D", "text": "Satu", "emoji": "1️⃣"}], "ans": 0}, {"q": "Berapa hasil dari tujuh dikurangi tiga?", "visual": "7️⃣➖3️⃣", "options": [{"l": "A", "text": "Tiga", "emoji": "3️⃣"}, {"l": "B", "text": "Empat", "emoji": "4️⃣"}, {"l": "C", "text": "Lima", "emoji": "5️⃣"}, {"l": "D", "text": "Dua", "emoji": "2️⃣"}], "ans": 1}, {"q": "Berapa hasil dari sepuluh dikurangi lima?", "visual": "🔟➖5️⃣", "options": [{"l": "A", "text": "Empat", "emoji": "4️⃣"}, {"l": "B", "text": "Enam", "emoji": "6️⃣"}, {"l": "C", "text": "Lima", "emoji": "5️⃣"}, {"l": "D", "text": "Tiga", "emoji": "3️⃣"}], "ans": 2}, {"q": "Berapa hasil dari delapan dikurangi dua?", "visual": "8️⃣➖2️⃣", "options": [{"l": "A", "text": "Lima", "emoji": "5️⃣"}, {"l": "B", "text": "Tujuh", "emoji": "7️⃣"}, {"l": "C", "text": "Empat", "emoji": "4️⃣"}, {"l": "D", "text": "Enam", "emoji": "6️⃣"}], "ans": 3}, {"q": "Ada sembilan balon, lalu meletus dua balon. Sisa berapa balon sekarang?", "visual": "🎈9️⃣➖2️⃣", "options": [{"l": "A", "text": "Tujuh", "emoji": "7️⃣"}, {"l": "B", "text": "Enam", "emoji": "6️⃣"}, {"l": "C", "text": "Delapan", "emoji": "8️⃣"}, {"l": "D", "text": "Lima", "emoji": "5️⃣"}], "ans": 0}, {"q": "Berapa hasil dari sepuluh dikurangi dua?", "visual": "🔟➖2️⃣", "options": [{"l": "A", "text": "Tujuh", "emoji": "7️⃣"}, {"l": "B", "text": "Delapan", "emoji": "8️⃣"}, {"l": "C", "text": "Sembilan", "emoji": "9️⃣"}, {"l": "D", "text": "Enam", "emoji": "6️⃣"}], "ans": 1}, {"q": "Berapa hasil dari dua belas dikurangi dua?", "visual": "1️⃣2️⃣➖2️⃣", "options": [{"l": "A", "text": "Delapan", "emoji": "8️⃣"}, {"l": "B", "text": "Sembilan", "emoji": "9️⃣"}, {"l": "C", "text": "Sepuluh", "emoji": "🔟"}, {"l": "D", "text": "Sebelas", "emoji": "1️⃣1️⃣"}], "ans": 2}, {"q": "Rina punya sepuluh permen, diberikan kepada adiknya satu. Sisa berapa permen Rina?", "visual": "🍬🔟➖1️⃣", "options": [{"l": "A", "text": "Tujuh", "emoji": "7️⃣"}, {"l": "B", "text": "Delapan", "emoji": "8️⃣"}, {"l": "C", "text": "Sepuluh", "emoji": "🔟"}, {"l": "D", "text": "Sembilan", "emoji": "9️⃣"}], "ans": 3}, {"q": "Berapa hasil dari enam dikurangi empat?", "visual": "6️⃣➖4️⃣", "options": [{"l": "A", "text": "Dua", "emoji": "2️⃣"}, {"l": "B", "text": "Tiga", "emoji": "3️⃣"}, {"l": "C", "text": "Satu", "emoji": "1️⃣"}, {"l": "D", "text": "Empat", "emoji": "4️⃣"}], "ans": 0}, {"q": "Berapa hasil dari lima belas dikurangi lima?", "visual": "1️⃣5️⃣➖5️⃣", "options": [{"l": "A", "text": "Lima", "emoji": "5️⃣"}, {"l": "B", "text": "Sepuluh", "emoji": "🔟"}, {"l": "C", "text": "Dua Belas", "emoji": "1️⃣2️⃣"}, {"l": "D", "text": "Delapan", "emoji": "8️⃣"}], "ans": 1}]}, {"id": 3, "title": "Membaca Kata Sederhana", "icon": "📖", "desc": "Mengeja & membaca kata", "questions": [{"q": "Suku kata B U digabung dengan K U dibaca menjadi kata apa?", "visual": "📕", "options": [{"l": "A", "text": "Buku", "emoji": "📕"}, {"l": "B", "text": "Bola", "emoji": "⚽"}, {"l": "C", "text": "Baju", "emoji": "👕"}, {"l": "D", "text": "Batu", "emoji": "🪨"}], "ans": 0}, {"q": "Suku kata B O digabung dengan L A dibaca menjadi kata apa?", "visual": "⚽", "options": [{"l": "A", "text": "Buku", "emoji": "📕"}, {"l": "B", "text": "Bola", "emoji": "⚽"}, {"l": "C", "text": "Baju", "emoji": "👕"}, {"l": "D", "text": "Meja", "emoji": "🪑"}], "ans": 1}, {"q": "Suku kata M A digabung dengan T A dibaca menjadi kata apa?", "visual": "👁️", "options": [{"l": "A", "text": "Meja", "emoji": "🪑"}, {"l": "B", "text": "Madu", "emoji": "🍯"}, {"l": "C", "text": "Mata", "emoji": "👁️"}, {"l": "D", "text": "Mobil", "emoji": "🚗"}], "ans": 2}, {"q": "Suku kata K U digabung dengan D A dibaca menjadi kata apa?", "visual": "🐴", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Kue", "emoji": "🍰"}, {"l": "C", "text": "Kaki", "emoji": "🦶"}, {"l": "D", "text": "Kuda", "emoji": "🐴"}], "ans": 3}, {"q": "Suku kata R O digabung dengan T I dibaca menjadi kata apa?", "visual": "🍞", "options": [{"l": "A", "text": "Roti", "emoji": "🍞"}, {"l": "B", "text": "Roda", "emoji": "🛞"}, {"l": "C", "text": "Rusa", "emoji": "🦌"}, {"l": "D", "text": "Rumah", "emoji": "🏠"}], "ans": 0}, {"q": "Suku kata S U digabung dengan S U dibaca menjadi kata apa?", "visual": "🥛", "options": [{"l": "A", "text": "Sapi", "emoji": "🐮"}, {"l": "B", "text": "Susu", "emoji": "🥛"}, {"l": "C", "text": "Sapu", "emoji": "🧹"}, {"l": "D", "text": "Satu", "emoji": "1️⃣"}], "ans": 1}, {"q": "Suku kata T O digabung dengan P I dibaca menjadi kata apa?", "visual": "🧢", "options": [{"l": "A", "text": "Tali", "emoji": "🪢"}, {"l": "B", "text": "Tahu", "emoji": "⬜"}, {"l": "C", "text": "Topi", "emoji": "🧢"}, {"l": "D", "text": "Toko", "emoji": "🏪"}], "ans": 2}, {"q": "Suku kata G I digabung dengan G I dibaca menjadi kata apa?", "visual": "🦷", "options": [{"l": "A", "text": "Gula", "emoji": "🍬"}, {"l": "B", "text": "Guru", "emoji": "👩‍🏫"}, {"l": "C", "text": "Gajah", "emoji": "🐘"}, {"l": "D", "text": "Gigi", "emoji": "🦷"}], "ans": 3}, {"q": "Ada berapa huruf vokal dalam kata I B U?", "visual": "👩", "options": [{"l": "A", "text": "Dua yaitu I dan U", "emoji": "2️⃣"}, {"l": "B", "text": "Satu saja", "emoji": "1️⃣"}, {"l": "C", "text": "Lima huruf", "emoji": "5️⃣"}, {"l": "D", "text": "Tidak ada", "emoji": "0️⃣"}], "ans": 0}, {"q": "Kata K U C I N G diakhiri dengan huruf apa?", "visual": "🐱", "options": [{"l": "A", "text": "Huruf K", "emoji": "🇰"}, {"l": "B", "text": "Huruf G", "emoji": "🇬"}, {"l": "C", "text": "Huruf A", "emoji": "🅰️"}, {"l": "D", "text": "Huruf M", "emoji": "🇲"}], "ans": 1}]}, {"id": 4, "title": "Waktu, Hari & Jam", "icon": "⏰", "desc": "Mengenal pagi, siang, hari", "questions": [{"q": "Matahari terbit dari sebelah timur pada waktu kapan?", "visual": "🌅", "options": [{"l": "A", "text": "Pagi Hari", "emoji": "🌅"}, {"l": "B", "text": "Malam Hari", "emoji": "🌙"}, {"l": "C", "text": "Tengah Malam", "emoji": "🌌"}, {"l": "D", "text": "Sore Hari", "emoji": "🌇"}], "ans": 0}, {"q": "Hari setelah hari Senin adalah hari apa?", "visual": "📅", "options": [{"l": "A", "text": "Minggu", "emoji": "📅"}, {"l": "B", "text": "Selasa", "emoji": "📅"}, {"l": "C", "text": "Kamis", "emoji": "📅"}, {"l": "D", "text": "Jumat", "emoji": "📅"}], "ans": 1}, {"q": "Hari sebelum hari Minggu adalah hari apa?", "visual": "🗓️", "options": [{"l": "A", "text": "Senin", "emoji": "🗓️"}, {"l": "B", "text": "Rabu", "emoji": "🗓️"}, {"l": "C", "text": "Sabtu", "emoji": "🗓️"}, {"l": "D", "text": "Kamis", "emoji": "🗓️"}], "ans": 2}, {"q": "Jika jarum pendek jam menunjuk angka 7 dan jarum panjang di angka 12, pukul berapa itu?", "visual": "🕖", "options": [{"l": "A", "text": "Pukul Dua Belas", "emoji": "🕛"}, {"l": "B", "text": "Pukul Lima", "emoji": "🕔"}, {"l": "C", "text": "Pukul Sembilan", "emoji": "🕘"}, {"l": "D", "text": "Pukul Tujuh", "emoji": "🕖"}], "ans": 3}, {"q": "Ada berapa bulan dalam satu tahun?", "visual": "📆", "options": [{"l": "A", "text": "Dua Belas Bulan", "emoji": "1️⃣2️⃣"}, {"l": "B", "text": "Tujuh Bulan", "emoji": "7️⃣"}, {"l": "C", "text": "Sepuluh Bulan", "emoji": "🔟"}, {"l": "D", "text": "Lima Bulan", "emoji": "5️⃣"}], "ans": 0}, {"q": "Bulan pertama di awal tahun adalah bulan apa?", "visual": "🎆", "options": [{"l": "A", "text": "Desember", "emoji": "🎄"}, {"l": "B", "text": "Januari", "emoji": "🎆"}, {"l": "C", "text": "Agustus", "emoji": "🇮🇩"}, {"l": "D", "text": "Mei", "emoji": "🌸"}], "ans": 1}, {"q": "Bulan ke delapan saat kita merayakan kemerdekaan Indonesia adalah?", "visual": "🇮🇩", "options": [{"l": "A", "text": "Januari", "emoji": "🎆"}, {"l": "B", "text": "April", "emoji": "🌧️"}, {"l": "C", "text": "Agustus", "emoji": "🇮🇩"}, {"l": "D", "text": "Oktober", "emoji": "🍂"}], "ans": 2}, {"q": "Kita melihat bulan dan bintang bersinar pada waktu kapan?", "visual": "🌌", "options": [{"l": "A", "text": "Pagi Hari", "emoji": "🌅"}, {"l": "B", "text": "Siang Hari", "emoji": "☀️"}, {"l": "C", "text": "Sore Hari", "emoji": "🌇"}, {"l": "D", "text": "Malam Hari", "emoji": "🌌"}], "ans": 3}, {"q": "Saat matahari berada tepat di atas kepala kita, itu waktu kapan?", "visual": "☀️", "options": [{"l": "A", "text": "Siang Hari", "emoji": "☀️"}, {"l": "B", "text": "Malam Hari", "emoji": "🌙"}, {"l": "C", "text": "Subuh", "emoji": "🌄"}, {"l": "D", "text": "Tengah Malam", "emoji": "🌌"}], "ans": 0}, {"q": "Dalam satu hari penuh ada berapa jam?", "visual": "⏰", "options": [{"l": "A", "text": "Dua Belas Jam", "emoji": "1️⃣2️⃣"}, {"l": "B", "text": "Dua Puluh Empat Jam", "emoji": "2️⃣4️⃣"}, {"l": "C", "text": "Sepuluh Jam", "emoji": "🔟"}, {"l": "D", "text": "Lima Jam", "emoji": "5️⃣"}], "ans": 1}]}, {"id": 5, "title": "Lawan Kata (Antonim)", "icon": "🔄", "desc": "Memahami arti berlawanan", "questions": [{"q": "Apa lawan kata dari Panas?", "visual": "🔥❄️", "options": [{"l": "A", "text": "Dingin", "emoji": "❄️"}, {"l": "B", "text": "Hangat", "emoji": "☀️"}, {"l": "C", "text": "Pedas", "emoji": "🌶️"}, {"l": "D", "text": "Terang", "emoji": "💡"}], "ans": 0}, {"q": "Apa lawan kata dari Tinggi?", "visual": "🦒🐁", "options": [{"l": "A", "text": "Panjang", "emoji": "📏"}, {"l": "B", "text": "Pendek atau Rendah", "emoji": "🐁"}, {"l": "C", "text": "Besar", "emoji": "🐘"}, {"l": "D", "text": "Jauh", "emoji": "🔭"}], "ans": 1}, {"q": "Apa lawan kata dari Siang?", "visual": "☀️🌙", "options": [{"l": "A", "text": "Pagi", "emoji": "🌅"}, {"l": "B", "text": "Sore", "emoji": "🌇"}, {"l": "C", "text": "Malam", "emoji": "🌙"}, {"l": "D", "text": "Cerah", "emoji": "🌤️"}], "ans": 2}, {"q": "Apa lawan kata dari Cepat?", "visual": "🐆🐢", "options": [{"l": "A", "text": "Lari", "emoji": "🏃"}, {"l": "B", "text": "Kuat", "emoji": "💪"}, {"l": "C", "text": "Tinggi", "emoji": "🦒"}, {"l": "D", "text": "Lambat", "emoji": "🐢"}], "ans": 3}, {"q": "Apa lawan kata dari Bersih?", "visual": "✨🗑️", "options": [{"l": "A", "text": "Kotor", "emoji": "🗑️"}, {"l": "B", "text": "Wangi", "emoji": "🌸"}, {"l": "C", "text": "Rapi", "emoji": "👕"}, {"l": "D", "text": "Baru", "emoji": "🎁"}], "ans": 0}, {"q": "Apa lawan kata dari Berat?", "visual": "🪨🪶", "options": [{"l": "A", "text": "Besar", "emoji": "🐘"}, {"l": "B", "text": "Ringan", "emoji": "🪶"}, {"l": "C", "text": "Kuat", "emoji": "💪"}, {"l": "D", "text": "Keras", "emoji": "🧱"}], "ans": 1}, {"q": "Apa lawan kata dari Penuh?", "visual": "🥛🫗", "options": [{"l": "A", "text": "Banyak", "emoji": "📦"}, {"l": "B", "text": "Tumpah", "emoji": "💦"}, {"l": "C", "text": "Kosong", "emoji": "🫗"}, {"l": "D", "text": "Luas", "emoji": "🌊"}], "ans": 2}, {"q": "Apa lawan kata dari Senang?", "visual": "😊😢", "options": [{"l": "A", "text": "Tertawa", "emoji": "😆"}, {"l": "B", "text": "Gembira", "emoji": "🥳"}, {"l": "C", "text": "Semangat", "emoji": "💪"}, {"l": "D", "text": "Sedih", "emoji": "😢"}], "ans": 3}, {"q": "Apa lawan kata dari Basah?", "visual": "💦☀️", "options": [{"l": "A", "text": "Kering", "emoji": "☀️"}, {"l": "B", "text": "Lembap", "emoji": "💧"}, {"l": "C", "text": "Dingin", "emoji": "❄️"}, {"l": "D", "text": "Licin", "emoji": "🧼"}], "ans": 0}, {"q": "Apa lawan kata dari Buka?", "visual": "🚪", "options": [{"l": "A", "text": "Masuk", "emoji": "🚶"}, {"l": "B", "text": "Tutup", "emoji": "🔒"}, {"l": "C", "text": "Keluar", "emoji": "👋"}, {"l": "D", "text": "Dorong", "emoji": "👐"}], "ans": 1}]}, {"id": 6, "title": "Kelompok & Jenis Hewan", "icon": "🐾", "desc": "Karnivora, herbivora, dan cara berkembang biak", "questions": [{"q": "Ayam, bebek, dan burung berkembang biak dengan cara apa?", "visual": "🥚", "options": [{"l": "A", "text": "Bertelur", "emoji": "🥚"}, {"l": "B", "text": "Melahirkan", "emoji": "🐮"}, {"l": "C", "text": "Membelah diri", "emoji": "🦠"}, {"l": "D", "text": "Tunas", "emoji": "🌱"}], "ans": 0}, {"q": "Sapi, kucing, dan kambing berkembang biak dengan cara apa?", "visual": "🐮", "options": [{"l": "A", "text": "Bertelur", "emoji": "🥚"}, {"l": "B", "text": "Melahirkan", "emoji": "🐮"}, {"l": "C", "text": "Biji", "emoji": "🌰"}, {"l": "D", "text": "Spora", "emoji": "🍄"}], "ans": 1}, {"q": "Hewan pemakan tumbuhan seperti kambing dan kelinci disebut?", "visual": "🌿", "options": [{"l": "A", "text": "Karnivora", "emoji": "🥩"}, {"l": "B", "text": "Omnivora", "emoji": "🍽️"}, {"l": "C", "text": "Herbivora", "emoji": "🌿"}, {"l": "D", "text": "Insektivora", "emoji": "🐜"}], "ans": 2}, {"q": "Hewan pemakan daging seperti singa dan harimau disebut?", "visual": "🦁", "options": [{"l": "A", "text": "Herbivora", "emoji": "🌿"}, {"l": "B", "text": "Frugivora", "emoji": "🍌"}, {"l": "C", "text": "Vegetaria", "emoji": "🥗"}, {"l": "D", "text": "Karnivora", "emoji": "🥩"}], "ans": 3}, {"q": "Ikan bernapas di dalam air menggunakan apa?", "visual": "🐟", "options": [{"l": "A", "text": "Insang", "emoji": "🐟"}, {"l": "B", "text": "Paru-paru", "emoji": "🫁"}, {"l": "C", "text": "Hidung", "emoji": "👃"}, {"l": "D", "text": "Kulit", "emoji": "🐸"}], "ans": 0}, {"q": "Ulat yang makan daun lama-kelamaan berubah menjadi hewan cantik apa?", "visual": "🦋", "options": [{"l": "A", "text": "Katak", "emoji": "🐸"}, {"l": "B", "text": "Kupu-kupu", "emoji": "🦋"}, {"l": "C", "text": "Ikan", "emoji": "🐟"}, {"l": "D", "text": "Ayam", "emoji": "🐔"}], "ans": 1}, {"q": "Hewan apa yang bisa mengubah warna kulitnya sesuai tempat hinggapnya?", "visual": "🦎", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Kelinci", "emoji": "🐰"}, {"l": "C", "text": "Bunglon", "emoji": "🦎"}, {"l": "D", "text": "Sapi", "emoji": "🐮"}], "ans": 2}, {"q": "Hewan mamalia terbesar yang hidup di laut adalah?", "visual": "🐋", "options": [{"l": "A", "text": "Ikan Teri", "emoji": "🐟"}, {"l": "B", "text": "Kuda Laut", "emoji": "🐴"}, {"l": "C", "text": "Kepiting", "emoji": "🦀"}, {"l": "D", "text": "Paus Biru", "emoji": "🐋"}], "ans": 3}, {"q": "Hewan apa yang memiliki kantong di perut untuk membawa anaknya?", "visual": "🦘", "options": [{"l": "A", "text": "Kanguru", "emoji": "🦘"}, {"l": "B", "text": "Jerapah", "emoji": "🦒"}, {"l": "C", "text": "Zebra", "emoji": "🦓"}, {"l": "D", "text": "Buaya", "emoji": "🐊"}], "ans": 0}, {"q": "Burung apa yang tidak bisa terbang tetapi pandai berenang di kutub es?", "visual": "🐧", "options": [{"l": "A", "text": "Elang", "emoji": "🦅"}, {"l": "B", "text": "Penguin", "emoji": "🐧"}, {"l": "C", "text": "Merpati", "emoji": "🕊️"}, {"l": "D", "text": "Beo", "emoji": "🦜"}], "ans": 1}]}, {"id": 7, "title": "Indonesia & Budaya", "icon": "🇮🇩", "desc": "Lambang negara & nusantara", "questions": [{"q": "Apa nama lambang negara Indonesia?", "visual": "🦅", "options": [{"l": "A", "text": "Garuda Pancasila", "emoji": "🦅"}, {"l": "B", "text": "Singa Putih", "emoji": "🦁"}, {"l": "C", "text": "Naga Emas", "emoji": "🐉"}, {"l": "D", "text": "Gajah Putih", "emoji": "🐘"}], "ans": 0}, {"q": "Ada berapa jumlah sila dalam Pancasila?", "visual": "🇮🇩", "options": [{"l": "A", "text": "Tiga Sila", "emoji": "3️⃣"}, {"l": "B", "text": "Lima Sila", "emoji": "5️⃣"}, {"l": "C", "text": "Empat Sila", "emoji": "4️⃣"}, {"l": "D", "text": "Sepuluh Sila", "emoji": "🔟"}], "ans": 1}, {"q": "Apa bunyi sila pertama Pancasila?", "visual": "⭐", "options": [{"l": "A", "text": "Persatuan Indonesia", "emoji": "🌳"}, {"l": "B", "text": "Kemanusiaan yang Adil", "emoji": "⛓️"}, {"l": "C", "text": "Ketuhanan Yang Maha Esa", "emoji": "⭐"}, {"l": "D", "text": "Keadilan Sosial", "emoji": "🌾"}], "ans": 2}, {"q": "Apa lambang sila kedua Pancasila yang berbunyi Kemanusiaan yang adil dan beradab?", "visual": "⛓️", "options": [{"l": "A", "text": "Bintang", "emoji": "⭐"}, {"l": "B", "text": "Pohon Beringin", "emoji": "🌳"}, {"l": "C", "text": "Kepala Banteng", "emoji": "🐂"}, {"l": "D", "text": "Rantai Emas", "emoji": "⛓️"}], "ans": 3}, {"q": "Apa lambang sila ketiga Pancasila yang berbunyi Persatuan Indonesia?", "visual": "🌳", "options": [{"l": "A", "text": "Pohon Beringin", "emoji": "🌳"}, {"l": "B", "text": "Padi dan Kapas", "emoji": "🌾"}, {"l": "C", "text": "Bintang", "emoji": "⭐"}, {"l": "D", "text": "Rantai", "emoji": "⛓️"}], "ans": 0}, {"q": "Apa nama lagu kebangsaan negara Indonesia?", "visual": "🎶", "options": [{"l": "A", "text": "Balonku", "emoji": "🎈"}, {"l": "B", "text": "Indonesia Raya", "emoji": "🇮🇩"}, {"l": "C", "text": "Cicak di Dinding", "emoji": "🦎"}, {"l": "D", "text": "Pelangi", "emoji": "🌈"}], "ans": 1}, {"q": "Pakaian adat tradisional wanita Indonesia yang sering dipakai saat Hari Kartini adalah?", "visual": "👘", "options": [{"l": "A", "text": "Jas Hujan", "emoji": "🧥"}, {"l": "B", "text": "Baju Renang", "emoji": "🩱"}, {"l": "C", "text": "Kebaya", "emoji": "👘"}, {"l": "D", "text": "Kaos Olahraga", "emoji": "👕"}], "ans": 2}, {"q": "Alat musik tradisional dari Jawa Barat yang terbuat dari bambu dan digoyangkan adalah?", "visual": "🎋", "options": [{"l": "A", "text": "Gitar", "emoji": "🎸"}, {"l": "B", "text": "Piano", "emoji": "🎹"}, {"l": "C", "text": "Drum", "emoji": "🥁"}, {"l": "D", "text": "Angklung", "emoji": "🎋"}], "ans": 3}, {"q": "Apa semboyan negara Indonesia yang artinya berbeda-beda tetapi tetap satu?", "visual": "🇮🇩", "options": [{"l": "A", "text": "Bhinneka Tunggal Ika", "emoji": "🇮🇩"}, {"l": "B", "text": "Tut Wuri Handayani", "emoji": "🎓"}, {"l": "C", "text": "Maju Tak Gentar", "emoji": "🚩"}, {"l": "D", "text": "Merdeka Atau Mati", "emoji": "✊"}], "ans": 0}, {"q": "Bunga nasional Indonesia yang berwarna putih dan harum adalah?", "visual": "🌼", "options": [{"l": "A", "text": "Bunga Bangkai", "emoji": "🌺"}, {"l": "B", "text": "Bunga Melati", "emoji": "🌼"}, {"l": "C", "text": "Kaktus", "emoji": "🌵"}, {"l": "D", "text": "Rumput Teki", "emoji": "🌿"}], "ans": 1}]}, {"id": 8, "title": "Sains & Alam Semesta", "icon": "🪐", "desc": "Planet, tumbuhan, dan bumi", "questions": [{"q": "Apa nama planet tempat kita semua tinggal sekarang?", "visual": "🌍", "options": [{"l": "A", "text": "Bumi", "emoji": "🌍"}, {"l": "B", "text": "Mars", "emoji": "🔴"}, {"l": "C", "text": "Saturnus", "emoji": "🪐"}, {"l": "D", "text": "Bulan", "emoji": "🌙"}], "ans": 0}, {"q": "Bagian tumbuhan yang berada di dalam tanah untuk menyerap air adalah?", "visual": "🌱", "options": [{"l": "A", "text": "Daun", "emoji": "🍃"}, {"l": "B", "text": "Akar", "emoji": "🌱"}, {"l": "C", "text": "Bunga", "emoji": "🌸"}, {"l": "D", "text": "Buah", "emoji": "🍎"}], "ans": 1}, {"q": "Planet apa yang terkenal memiliki cincin indah di sekelilingnya?", "visual": "🪐", "options": [{"l": "A", "text": "Bumi", "emoji": "🌍"}, {"l": "B", "text": "Merkurius", "emoji": "⚪"}, {"l": "C", "text": "Saturnus", "emoji": "🪐"}, {"l": "D", "text": "Bulan", "emoji": "🌙"}], "ans": 2}, {"q": "Jika es batu dibiarkan di tempat panas, es batu akan berubah menjadi apa?", "visual": "🧊💧", "options": [{"l": "A", "text": "Batu", "emoji": "🪨"}, {"l": "B", "text": "Kayu", "emoji": "🪵"}, {"l": "C", "text": "Asap Hitam", "emoji": "💨"}, {"l": "D", "text": "Air", "emoji": "💧"}], "ans": 3}, {"q": "Benda apa yang bisa ditarik oleh magnet?", "visual": "🧲", "options": [{"l": "A", "text": "Paku Besi", "emoji": "🔩"}, {"l": "B", "text": "Kertas", "emoji": "📄"}, {"l": "C", "text": "Kayu", "emoji": "🪵"}, {"l": "D", "text": "Kain", "emoji": "👕"}], "ans": 0}, {"q": "Tumbuhan membutuhkan air dan sinar apa agar bisa tumbuh subur?", "visual": "☀️", "options": [{"l": "A", "text": "Sinar Senter", "emoji": "🔦"}, {"l": "B", "text": "Sinar Matahari", "emoji": "☀️"}, {"l": "C", "text": "Lampu Tidur", "emoji": "💡"}, {"l": "D", "text": "Lilin", "emoji": "🕯️"}], "ans": 1}, {"q": "Bayangan tubuh kita akan terlihat saat kita berdiri di tempat yang bagaimana?", "visual": "👤", "options": [{"l": "A", "text": "Gelap Gulita", "emoji": "🌑"}, {"l": "B", "text": "Di Bawah Selimut", "emoji": "🛌"}, {"l": "C", "text": "Terkena Cahaya", "emoji": "☀️"}, {"l": "D", "text": "Tutup Mata", "emoji": "🙈"}], "ans": 2}, {"q": "Uap air yang berkumpul sangat banyak di langit membentuk apa?", "visual": "☁️", "options": [{"l": "A", "text": "Batu", "emoji": "🪨"}, {"l": "B", "text": "Api", "emoji": "🔥"}, {"l": "C", "text": "Pasir", "emoji": "🏖️"}, {"l": "D", "text": "Awan", "emoji": "☁️"}], "ans": 3}, {"q": "Benda langit yang memancarkan cahaya sendiri di tata surya kita adalah?", "visual": "☀️", "options": [{"l": "A", "text": "Matahari", "emoji": "☀️"}, {"l": "B", "text": "Bumi", "emoji": "🌍"}, {"l": "C", "text": "Bulan", "emoji": "🌙"}, {"l": "D", "text": "Awan", "emoji": "☁️"}], "ans": 0}, {"q": "Bahan bakar alami yang kita hirup setiap detik untuk bernapas adalah?", "visual": "🌬️", "options": [{"l": "A", "text": "Asap Kendaraan", "emoji": "💨"}, {"l": "B", "text": "Oksigen atau Udara Bersih", "emoji": "🌬️"}, {"l": "C", "text": "Air Laut", "emoji": "🌊"}, {"l": "D", "text": "Pasir", "emoji": "🏖️"}], "ans": 1}]}, {"id": 9, "title": "Logika & Pola Gambar", "icon": "🧩", "desc": "Menebak urutan & logika", "questions": [{"q": "Lanjutkan polanya: Apel, Pisang, Apel, Pisang, lalu apa selanjutnya?", "visual": "🍎🍌🍎🍌❓", "options": [{"l": "A", "text": "Apel", "emoji": "🍎"}, {"l": "B", "text": "Pisang", "emoji": "🍌"}, {"l": "C", "text": "Jeruk", "emoji": "🍊"}, {"l": "D", "text": "Anggur", "emoji": "🍇"}], "ans": 0}, {"q": "Lanjutkan pola angka: Dua, Empat, Enam, lalu angka berapa selanjutnya?", "visual": "2️⃣4️⃣6️⃣❓", "options": [{"l": "A", "text": "Tujuh", "emoji": "7️⃣"}, {"l": "B", "text": "Delapan", "emoji": "8️⃣"}, {"l": "C", "text": "Lima", "emoji": "5️⃣"}, {"l": "D", "text": "Satu", "emoji": "1️⃣"}], "ans": 1}, {"q": "Mana benda yang tidak termasuk kelompok buah-buahan?", "visual": "🍎🍌🚗🍊", "options": [{"l": "A", "text": "Apel", "emoji": "🍎"}, {"l": "B", "text": "Pisang", "emoji": "🍌"}, {"l": "C", "text": "Mobil", "emoji": "🚗"}, {"l": "D", "text": "Jeruk", "emoji": "🍊"}], "ans": 2}, {"q": "Mana benda yang tidak termasuk kelompok hewan?", "visual": "🐱🐶🪑🐰", "options": [{"l": "A", "text": "Kucing", "emoji": "🐱"}, {"l": "B", "text": "Anjing", "emoji": "🐶"}, {"l": "C", "text": "Kelinci", "emoji": "🐰"}, {"l": "D", "text": "Kursi", "emoji": "🪑"}], "ans": 3}, {"q": "Jika hari ini hari Rabu, maka besok adalah hari apa?", "visual": "📅", "options": [{"l": "A", "text": "Kamis", "emoji": "📅"}, {"l": "B", "text": "Selasa", "emoji": "📅"}, {"l": "C", "text": "Senin", "emoji": "📅"}, {"l": "D", "text": "Minggu", "emoji": "📅"}], "ans": 0}, {"q": "Jika hari ini hari Jumat, maka kemarin adalah hari apa?", "visual": "🗓️", "options": [{"l": "A", "text": "Sabtu", "emoji": "🗓️"}, {"l": "B", "text": "Kamis", "emoji": "🗓️"}, {"l": "C", "text": "Minggu", "emoji": "🗓️"}, {"l": "D", "text": "Senin", "emoji": "🗓️"}], "ans": 1}, {"q": "Budi lebih tinggi dari Ani. Siapa yang lebih pendek?", "visual": "👦👧", "options": [{"l": "A", "text": "Budi", "emoji": "👦"}, {"l": "B", "text": "Sama Tinggi", "emoji": "📏"}, {"l": "C", "text": "Ani", "emoji": "👧"}, {"l": "D", "text": "Ayah", "emoji": "👨"}], "ans": 2}, {"q": "Lanjutkan polanya: Merah, Biru, Merah, Biru, lalu warna apa?", "visual": "🔴🔵🔴🔵❓", "options": [{"l": "A", "text": "Biru", "emoji": "🔵"}, {"l": "B", "text": "Hijau", "emoji": "🟢"}, {"l": "C", "text": "Kuning", "emoji": "🟡"}, {"l": "D", "text": "Merah", "emoji": "🔴"}], "ans": 3}, {"q": "Semua ikan hidup di air. Lele adalah ikan. Di mana lele hidup?", "visual": "🐟", "options": [{"l": "A", "text": "Di air", "emoji": "💧"}, {"l": "B", "text": "Di atas pohon", "emoji": "🌳"}, {"l": "C", "text": "Di awan", "emoji": "☁️"}, {"l": "D", "text": "Di api", "emoji": "🔥"}], "ans": 0}, {"q": "Benda mana yang jika dimasukkan ke air akan mengapung di atas?", "visual": "🛁", "options": [{"l": "A", "text": "Batu Besar", "emoji": "🪨"}, {"l": "B", "text": "Bola Plastik", "emoji": "⚽"}, {"l": "C", "text": "Palu Besi", "emoji": "🔨"}, {"l": "D", "text": "Koin Logam", "emoji": "🪙"}], "ans": 1}]}, {"id": 10, "title": "Sikap & Keselamatan", "icon": "🛡️", "desc": "Mandiri, jujur, dan aman", "questions": [{"q": "Jika kita tidak sengaja menjatuhkan mainan teman, apa yang harus dilakukan?", "visual": "🙏", "options": [{"l": "A", "text": "Minta maaf dan merapikannya", "emoji": "🙏"}, {"l": "B", "text": "Lari bersembunyi", "emoji": "🏃"}, {"l": "C", "text": "Menyalahkan teman", "emoji": "👉"}, {"l": "D", "text": "Tertawa keras", "emoji": "😆"}], "ans": 0}, {"q": "Jika ada orang asing tidak dikenal mengajak pergi dan memberi permen, kita harus apa?", "visual": "🚫", "options": [{"l": "A", "text": "Langsung ikut", "emoji": "🚶"}, {"l": "B", "text": "Menolak dan lapor orang tua atau guru", "emoji": "🛡️"}, {"l": "C", "text": "Diam saja", "emoji": "😶"}, {"l": "D", "text": "Naik mobilnya", "emoji": "🚗"}], "ans": 1}, {"q": "Benda berbahaya di dapur yang tajam dan tidak boleh dibuat mainan anak adalah?", "visual": "🔪", "options": [{"l": "A", "text": "Sendok Plastik", "emoji": "🥄"}, {"l": "B", "text": "Piring Kertas", "emoji": "🍽️"}, {"l": "C", "text": "Pisau Tajam", "emoji": "🔪"}, {"l": "D", "text": "Gelas Plastik", "emoji": "🥤"}], "ans": 2}, {"q": "Saat tangan basah habis mencuci tangan, bolehkah kita menyentuh colokan listrik?", "visual": "⚡", "options": [{"l": "A", "text": "Boleh saja", "emoji": "👍"}, {"l": "B", "text": "Sangat aman", "emoji": "😊"}, {"l": "C", "text": "Mainkan saja", "emoji": "🎮"}, {"l": "D", "text": "Tidak boleh karena berbahaya", "emoji": "⚡"}], "ans": 3}, {"q": "Jika menemukan pensil teman terjatuh di kelas, sikap anak jujur adalah?", "visual": "✏️", "options": [{"l": "A", "text": "Mengembalikannya kepada teman", "emoji": "🤝"}, {"l": "B", "text": "Menyembunyikannya", "emoji": "🙈"}, {"l": "C", "text": "Membuangnya", "emoji": "🗑️"}, {"l": "D", "text": "Mematahkannya", "emoji": "💥"}], "ans": 0}, {"q": "Saat teman sedang berbicara di depan kelas, kita sebaiknya bagaimana?", "visual": "👂", "options": [{"l": "A", "text": "Berteriak keras", "emoji": "🗣️"}, {"l": "B", "text": "Mendengarkan dengan tenang", "emoji": "👂"}, {"l": "C", "text": "Tidur di meja", "emoji": "😴"}, {"l": "D", "text": "Lari keliling kelas", "emoji": "🏃"}], "ans": 1}, {"q": "Sebelum menyeberang jalan raya, kita harus menengok ke arah mana?", "visual": "👀", "options": [{"l": "A", "text": "Ke atas langit", "emoji": "🌤️"}, {"l": "B", "text": "Ke bawah sepatu", "emoji": "👟"}, {"l": "C", "text": "Ke kanan dan ke kiri", "emoji": "👀"}, {"l": "D", "text": "Pejamkan mata", "emoji": "🙈"}], "ans": 2}, {"q": "Setelah selesai bermain dan belajar, mainan dan buku sebaiknya diapakan?", "visual": "🧸", "options": [{"l": "A", "text": "Dibiarkan berantakan", "emoji": "💥"}, {"l": "B", "text": "Dilempar", "emoji": "🏀"}, {"l": "C", "text": "Diinjak", "emoji": "🦶"}, {"l": "D", "text": "Dirapikan kembali ke tempatnya", "emoji": "📦"}], "ans": 3}, {"q": "Saat antre mencuci tangan atau membeli jajan, sikap yang baik adalah?", "visual": "🚶‍♂️🚶‍♀️", "options": [{"l": "A", "text": "Berbaris antre dengan sabar", "emoji": "😊"}, {"l": "B", "text": "Menyerobot ke depan", "emoji": "😤"}, {"l": "C", "text": "Mendorong teman", "emoji": "😠"}, {"l": "D", "text": "Menangis keras", "emoji": "😭"}], "ans": 0}, {"q": "Sebelum dan sesudah belajar, anak TK yang baik selalu melakukan apa?", "visual": "🤲", "options": [{"l": "A", "text": "Tidur", "emoji": "😴"}, {"l": "B", "text": "Berdoa", "emoji": "🤲"}, {"l": "C", "text": "Jajan", "emoji": "🍭"}, {"l": "D", "text": "Pulang", "emoji": "🏃"}], "ans": 1}]}]}};
+
+// ==========================================
+// STATE & AUDIO / SPEECH ENGINE
+// ==========================================
+let childName = "";
+let currentAge = null;
+let currentModule = null;
+let currentQIndex = 0;
+let score = 0;
+let isAnswered = false;
+let isSpeaking = false;
+let isListening = false;
+let speechGenId = 0;
+
+// Simpan bintang per nama anak & usia & modul
+let starProgress = {};
+
+function getStorageKey(name) {
+  const safeName = (name || "default").toLowerCase().replace(/[^a-z0-9]/g, '_');
+  return `tk_quiz_stars_${safeName}`;
+}
+
+function loadPlayerProgress(name) {
+  starProgress = JSON.parse(localStorage.getItem(getStorageKey(name)) || '{}');
+}
+
+function savePlayerProgress() {
+  if (!childName) return;
+  localStorage.setItem(getStorageKey(childName), JSON.stringify(starProgress));
+}
+
+const synth = window.speechSynthesis;
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = 'id-ID';
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 3;
+  recognition.continuous = false;
+
+  recognition.onstart = () => {
+    isListening = true;
+    updateMicUI(true);
+    setStatus(`🎤 Mikrofon AKTIF! Ayo ${childName}, ucapkan jawabanmu (A, B, C, D atau nama jawabannya)!`);
+  };
+
+  recognition.onresult = (event) => {
+    if (isAnswered) return;
+    let transcript = '';
+    let isFinal = false;
+    for (let i = event.resultIndex; i < event.results.length; ++i) {
+      transcript += event.results[i][0].transcript;
+      if (event.results[i].isFinal) isFinal = true;
+    }
+    const cleanText = transcript.trim();
+    document.getElementById('heardBox').innerHTML = `💬 Terdengar: <b>"${cleanText}"</b>`;
+
+    const matchedIndex = matchVoiceAnswer(cleanText);
+    if (matchedIndex !== -1) {
+      stopListening();
+      handleAnswer(matchedIndex, true);
+    } else if (isFinal) {
+      setStatus(`🤔 Terdengar "${cleanText}", belum cocok. Coba ucapkan lagi atau sentuh pilihan!`);
+    }
+  };
+
+  recognition.onerror = (event) => {
+    isListening = false;
+    updateMicUI(false);
+    if (isAnswered) return;
+    if (event.error === 'no-speech') {
+      setStatus("🔇 Belum terdengar suara. Klik tombol 🎤 untuk bicara lagi atau sentuh jawaban!");
+    } else if (event.error === 'not-allowed') {
+      setStatus("⚠️ Izin mikrofon diblokir browser. Kamu tetap bisa menjawab dengan menyentuh pilihan!");
+    } else {
+      setStatus("🎤 Klik mikrofon untuk menjawab lewat suara, atau sentuh jawaban!");
+    }
+  };
+
+  recognition.onend = () => {
+    isListening = false;
+    updateMicUI(false);
+  };
+}
+
+// Web Audio API Sound Effects
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(type) {
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const now = audioCtx.currentTime;
+  if (type === 'beep') {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, now);
+    osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.15);
+  } else if (type === 'correct') {
+    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+      gain.gain.setValueAtTime(0.2, now + idx * 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.1 + 0.25);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.25);
+    });
+  } else if (type === 'wrong') {
+    [300, 240].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+      gain.gain.setValueAtTime(0.15, now + idx * 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.18 + 0.22);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.18); osc.stop(now + idx * 0.18 + 0.22);
+    });
+  }
+}
+
+// ==========================================
+// NAVIGATION & NAME HANDLING
+// ==========================================
+function init() {
+  const lastName = localStorage.getItem('tk_quiz_last_child_name') || '';
+  if (lastName) {
+    document.getElementById('inputChildName').value = lastName;
+  }
+  updateAllStarDisplays();
+}
+
+function submitChildName() {
+  const input = document.getElementById('inputChildName');
+  const rawName = input.value.trim();
+  const errorEl = document.getElementById('nameError');
+
+  if (!rawName) {
+    errorEl.textContent = "⚠️ Yuk ketik nama kamu dulu ya sebelum mulai!";
+    input.focus();
+    return;
+  }
+
+  errorEl.textContent = "";
+  childName = rawName;
+  localStorage.setItem('tk_quiz_last_child_name', childName);
+  loadPlayerProgress(childName);
+
+  document.getElementById('playerNameDisplay').textContent = childName;
+  document.getElementById('playerBadge').style.display = 'inline-flex';
+  document.getElementById('welcomeGreetingBox').innerHTML = `👋 <b>Halo, ${childName}!</b> Silakan pilih kelompok usia kamu di bawah ini. Setiap usia memiliki <b>10 Modul Belajar</b>!`;
+
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  playTone('beep');
+
+  // Ibu Guru menyapa nama anak
+  speechGenId++;
+  speakUtterance(`Halo ${childName}! Selamat datang di Kuis Pintar Anak TK. Silakan pilih kelompok usiamu ya!`, speechGenId);
+
+  goAgeSelect();
+}
+
+function goNameScreen() {
+  speechGenId++;
+  stopAllAudio();
+  currentAge = null;
+  currentModule = null;
+
+  document.getElementById('nameScreen').style.display = 'flex';
+  document.getElementById('ageScreen').style.display = 'none';
+  document.getElementById('moduleScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'none';
+
+  document.getElementById('btnChangeName').style.display = 'none';
+  document.getElementById('btnBackAge').style.display = 'none';
+  document.getElementById('btnBackModules').style.display = 'none';
+  document.getElementById('playerBadge').style.display = 'none';
+  document.getElementById('totalStars').textContent = '0';
+}
+
+function getAgeStars(age) {
+  let sum = 0;
+  for (let m = 1; m <= 10; m++) {
+    sum += (starProgress[`${age}_${m}`] || 0);
+  }
+  return sum;
+}
+
+function updateAllStarDisplays() {
+  let grandTotal = 0;
+  [4, 5, 6].forEach(age => {
+    const s = getAgeStars(age);
+    grandTotal += s;
+    const pill = document.getElementById(`ageStars_${age}`);
+    if (pill) pill.textContent = `⭐ ${s} / 30 Bintang (10 Modul)`;
+  });
+  document.getElementById('totalStars').textContent = grandTotal;
+  if (currentAge) {
+    document.getElementById('selectedAgeStarsBadge').textContent = `⭐ ${getAgeStars(currentAge)} / 30`;
+  }
+}
+
+function goAgeSelect() {
+  if (!childName) {
+    goNameScreen();
+    return;
+  }
+  currentAge = null;
+  currentModule = null;
+  document.getElementById('nameScreen').style.display = 'none';
+  document.getElementById('ageScreen').style.display = 'block';
+  document.getElementById('moduleScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'none';
+
+  document.getElementById('btnChangeName').style.display = 'inline-block';
+  document.getElementById('btnBackAge').style.display = 'none';
+  document.getElementById('btnBackModules').style.display = 'none';
+  updateAllStarDisplays();
+}
+
+function selectAgeGroup(age) {
+  if (!childName) {
+    goNameScreen();
+    return;
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  currentAge = age;
+  goModuleList();
+}
+
+function goModuleList() {
+  if (!childName) {
+    goNameScreen();
+    return;
+  }
+  speechGenId++;
+  stopAllAudio();
+  const ageData = QUIZ_BANK[String(currentAge)];
+  document.getElementById('nameScreen').style.display = 'none';
+  document.getElementById('ageScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('moduleScreen').style.display = 'block';
+
+  document.getElementById('btnChangeName').style.display = 'inline-block';
+  document.getElementById('btnBackAge').style.display = 'inline-block';
+  document.getElementById('btnBackModules').style.display = 'none';
+
+  document.getElementById('selectedAgeTitle').textContent = `${ageData.label} • ${childName}`;
+  document.getElementById('selectedAgeSub').textContent = ageData.desc;
+  updateAllStarDisplays();
+
+  const grid = document.getElementById('moduleGrid');
+  grid.innerHTML = '';
+  ageData.modules.forEach(mod => {
+    const stars = starProgress[`${currentAge}_${mod.id}`] || 0;
+    const starDisplay = stars > 0 ? '⭐'.repeat(stars) + ` (${stars}/3)` : 'Belum dimainkan';
+    const card = document.createElement('div');
+    card.className = 'module-card';
+    card.innerHTML = `
+      <span class="module-icon">${mod.icon}</span>
+      <div class="module-title">Modul ${mod.id}: ${mod.title}</div>
+      <div class="module-sub">${mod.desc}</div>
+      <div class="module-stars">${starDisplay}</div>
+    `;
+    card.onclick = () => startModule(mod.id);
+    grid.appendChild(card);
+  });
+}
+
+// ==========================================
+// QUIZ EXECUTION
+// ==========================================
+function startModule(modId) {
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const ageData = QUIZ_BANK[String(currentAge)];
+  currentModule = ageData.modules.find(m => m.id === modId);
+  currentQIndex = 0;
+  score = 0;
+
+  document.getElementById('nameScreen').style.display = 'none';
+  document.getElementById('ageScreen').style.display = 'none';
+  document.getElementById('moduleScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'flex';
+
+  document.getElementById('btnChangeName').style.display = 'none';
+  document.getElementById('btnBackAge').style.display = 'none';
+  document.getElementById('btnBackModules').style.display = 'inline-block';
+  document.getElementById('moduleNameLabel').textContent = `${childName} • Usia ${currentAge} Thn • Modul ${currentModule.id}`;
+
+  loadQuestion();
+}
+
+function restartModule() {
+  startModule(currentModule.id);
+}
+
+function loadQuestion() {
+  isAnswered = false;
+  const qObj = currentModule.questions[currentQIndex];
+  document.getElementById('qCounter').textContent = `Soal ${currentQIndex + 1} / ${currentModule.questions.length}`;
+  document.getElementById('progressBar').style.width = `${(currentQIndex / currentModule.questions.length) * 100}%`;
+  document.getElementById('qText').textContent = qObj.q;
+  document.getElementById('qVisual').textContent = qObj.visual;
+  document.getElementById('heardBox').innerHTML = `💬 Jawaban suara ${childName}: <i>(tunggu Ibu Guru selesai bicara...)</i>`;
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  qObj.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.id = `optBtn_${idx}`;
+    btn.innerHTML = `
+      <div class="option-letter">${opt.l}</div>
+      <div class="option-emoji">${opt.emoji}</div>
+      <div class="option-label">${opt.text}</div>
+    `;
+    btn.onclick = () => handleAnswer(idx, false);
+    grid.appendChild(btn);
+  });
+
+  speakQuestionAndOptions();
+}
+
+function stopAllAudio() {
+  if (synth) synth.cancel();
+  stopListening();
+  isSpeaking = false;
+  document.getElementById('teacherAvatar').classList.remove('speaking');
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('reading'));
+}
+
+// ==========================================
+// TEXT-TO-SPEECH -> AUTO MIC
+// ==========================================
+function speakUtterance(text, genId, onHighlight) {
+  return new Promise((resolve) => {
+    if (genId !== speechGenId) return resolve(false);
+    if (!synth) return resolve(true);
+
+    if (onHighlight) onHighlight();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'id-ID';
+    utter.rate = currentAge === 4 ? 0.88 : (currentAge === 5 ? 0.92 : 0.96);
+    utter.pitch = 1.15;
+
+    const voices = synth.getVoices();
+    const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+    if (idVoice) utter.voice = idVoice;
+
+    utter.onend = () => resolve(genId === speechGenId);
+    utter.onerror = () => resolve(genId === speechGenId);
+
+    synth.speak(utter);
+  });
+}
+
+async function speakQuestionAndOptions() {
+  if (isAnswered) return;
+  speechGenId++;
+  const myGen = speechGenId;
+  stopAllAudio();
+
+  const qObj = currentModule.questions[currentQIndex];
+  const avatar = document.getElementById('teacherAvatar');
+  avatar.classList.add('speaking');
+  isSpeaking = true;
+  setStatus("👩‍🏫 Ibu Guru sedang membacakan soal...");
+
+  let ok = await speakUtterance(`Soal nomor ${currentQIndex + 1}. ${qObj.q}`, myGen);
+  if (!ok || isAnswered) return;
+
+  setStatus("👩‍🏫 Dengarkan pilihan jawabannya...");
+  for (let i = 0; i < qObj.options.length; i++) {
+    const opt = qObj.options[i];
+    ok = await speakUtterance(`Pilihan ${opt.l}, ${opt.text}.`, myGen, () => {
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('reading'));
+      const btn = document.getElementById(`optBtn_${i}`);
+      if (btn) btn.classList.add('reading');
+    });
+    if (!ok || isAnswered) return;
+  }
+
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('reading'));
+  avatar.classList.remove('speaking');
+  isSpeaking = false;
+
+  if (myGen === speechGenId && !isAnswered) {
+    playTone('beep');
+    startListening();
+  }
+}
+
+// ==========================================
+// SPEECH RECOGNITION & VOICE MATCHING
+// ==========================================
+function startListening() {
+  if (isAnswered) return;
+  if (!recognition) {
+    setStatus("⚠️ Browser ini belum mendukung suara. Sentuh pilihan jawaban ya!");
+    return;
+  }
+  try {
+    recognition.start();
+  } catch (e) {}
+}
+
+function stopListening() {
+  if (recognition && isListening) {
+    try { recognition.stop(); } catch (e) {}
+  }
+  isListening = false;
+  updateMicUI(false);
+}
+
+function toggleMic() {
+  if (isAnswered) return;
+  if (isSpeaking) {
+    speechGenId++;
+    stopAllAudio();
+    playTone('beep');
+    startListening();
+    return;
+  }
+  if (isListening) {
+    stopListening();
+    setStatus("⏸️ Mikrofon dijeda. Klik 🎤 untuk bicara lagi.");
+  } else {
+    playTone('beep');
+    startListening();
+  }
+}
+
+function updateMicUI(active) {
+  const btn = document.getElementById('btnMic');
+  if (active) {
+    btn.classList.add('listening');
+    btn.textContent = '🎙️';
+  } else {
+    btn.classList.remove('listening');
+    btn.textContent = '🎤';
+  }
+}
+
+function setStatus(msg) {
+  document.getElementById('voiceStatus').textContent = msg;
+}
+
+function matchVoiceAnswer(spokenRaw) {
+  const s = spokenRaw.toLowerCase().replace(/[.,!?]/g, '').trim();
+  if (!s) return -1;
+
+  const qObj = currentModule.questions[currentQIndex];
+
+  // 1. Cocokkan dengan teks pilihan jawaban
+  for (let i = 0; i < qObj.options.length; i++) {
+    const optText = qObj.options[i].text.toLowerCase();
+    const cleanOpt = optText.replace(/^huruf\s+/, '').replace(/^pukul\s+/, '');
+    if (s === optText || s.includes(optText) || (cleanOpt.length > 1 && s.includes(cleanOpt))) {
+      return i;
+    }
+  }
+
+  // 2. Cocokkan dengan huruf A, B, C, D
+  const words = s.split(/\s+/);
+  const letterMap = [
+    ['a', 'ah', 'aa', 'ha', 'pilihan a', 'jawaban a', 'yang a', 'huruf a'],
+    ['b', 'be', 'beh', 'bi', 'pilihan b', 'jawaban b', 'yang b', 'huruf b'],
+    ['c', 'ce', 'ceh', 'si', 'pilihan c', 'jawaban c', 'yang c', 'huruf c'],
+    ['d', 'de', 'deh', 'di', 'pilihan d', 'jawaban d', 'yang d', 'huruf d']
+  ];
+
+  for (let i = 0; i < letterMap.length; i++) {
+    for (const alias of letterMap[i]) {
+      if (s === alias || words.includes(alias)) {
+        return i;
+      }
+    }
+  }
+
+  // 3. Cocokkan angka digit STT dengan kata angka (1..24)
+  const numMap = {
+    '1': 'satu', '2': 'dua', '3': 'tiga', '4': 'empat', '5': 'lima',
+    '6': 'enam', '7': 'tujuh', '8': 'delapan', '9': 'sembilan', '10': 'sepuluh',
+    '11': 'sebelas', '12': 'dua belas', '13': 'tiga belas', '14': 'empat belas',
+    '15': 'lima belas', '18': 'delapan belas', '20': 'dua puluh', '24': 'dua puluh empat'
+  };
+  for (const [digit, word] of Object.entries(numMap)) {
+    if (words.includes(digit)) {
+      for (let i = 0; i < qObj.options.length; i++) {
+        if (qObj.options[i].text.toLowerCase().includes(word)) return i;
+      }
+    }
+  }
+
+  return -1;
+}
+
+// ==========================================
+// ANSWER EVALUATION & RESULT
+// ==========================================
+async function handleAnswer(selectedIdx, viaVoice) {
+  if (isAnswered) return;
+  isAnswered = true;
+  speechGenId++;
+  const myGen = speechGenId;
+  stopAllAudio();
+
+  const qObj = currentModule.questions[currentQIndex];
+  const isCorrect = (selectedIdx === qObj.ans);
+  const selectedBtn = document.getElementById(`optBtn_${selectedIdx}`);
+  const correctBtn = document.getElementById(`optBtn_${qObj.ans}`);
+
+  const avatar = document.getElementById('teacherAvatar');
+  avatar.classList.add('speaking');
+
+  if (isCorrect) {
+    score += 10;
+    selectedBtn.classList.add('correct');
+    playTone('correct');
+    setStatus(viaVoice ? `🎉 Hebat ${childName}! Jawaban suaramu BENAR!` : `🎉 Hebat ${childName}! Jawabanmu BENAR!`);
+    await speakUtterance(`Pintar sekali ${childName}! Jawabannya benar, ${qObj.options[qObj.ans].text}.`, myGen);
+  } else {
+    selectedBtn.classList.add('wrong');
+    correctBtn.classList.add('correct');
+    playTone('wrong');
+    setStatus(`😊 Kurang tepat. Jawaban yang benar adalah ${qObj.options[qObj.ans].l}: ${qObj.options[qObj.ans].text}`);
+    await speakUtterance(`Hampir benar ${childName}! Jawaban yang tepat adalah ${qObj.options[qObj.ans].l}, ${qObj.options[qObj.ans].text}.`, myGen);
+  }
+
+  avatar.classList.remove('speaking');
+
+  if (myGen === speechGenId) {
+    setTimeout(() => {
+      if (myGen === speechGenId) nextQuestion();
+    }, 800);
+  }
+}
+
+function skipQuestion() {
+  if (isAnswered) return;
+  speechGenId++;
+  stopAllAudio();
+  nextQuestion();
+}
+
+function nextQuestion() {
+  currentQIndex++;
+  if (currentQIndex < currentModule.questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  speechGenId++;
+  const myGen = speechGenId;
+  stopAllAudio();
+
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+  document.getElementById('progressBar').style.width = '100%';
+
+  let stars = 1;
+  if (score >= 80) stars = 3;
+  else if (score >= 50) stars = 2;
+
+  const key = `${currentAge}_${currentModule.id}`;
+  const prevStars = starProgress[key] || 0;
+  if (stars > prevStars) {
+    starProgress[key] = stars;
+    savePlayerProgress();
+  }
+  updateAllStarDisplays();
+
+  document.getElementById('resultTitle').textContent = `Hebat Sekali, ${childName}!`;
+  document.getElementById('resultScore').textContent = `${score} Poin`;
+  document.getElementById('resultStarsText').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  document.getElementById('resultSub').textContent = `${childName} • Usia ${currentAge} Tahun • Modul ${currentModule.id}: ${currentModule.title} selesai!`;
+
+  playTone('correct');
+  speakUtterance(`Selamat ${childName}! Kamu mendapat nilai ${score} poin dan ${stars} bintang. Hebat sekali!`, myGen);
+}
+
+if (synth && synth.onvoiceschanged !== undefined) {
+  synth.onvoiceschanged = () => synth.getVoices();
+}
+
+init();
+</script>
+</body>
+</html>
